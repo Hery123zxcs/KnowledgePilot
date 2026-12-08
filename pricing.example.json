@@ -1,0 +1,12 @@
+{
+  "REPLACE_WITH_ACTUAL_RESPONSE_MODEL": {
+    "verified": false,
+    "source": "填写核实过的价格来源URL",
+    "currency": "USD",
+    "valid_from": "2026-12-07",
+    "valid_until": "2026-12-07",
+    "input_cached_per_million": null,
+    "input_uncached_per_million": null,
+    "output_per_million": null
+  }
+}

@@ -1,0 +1,33 @@
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data and temporary files
+data/
+work/
+reports/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Raw experiment records
+evaluation_results.json
+knowledgepilot_qa_experiments.json
+
+# Local editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

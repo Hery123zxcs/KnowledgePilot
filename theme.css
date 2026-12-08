@@ -1,0 +1,13 @@
+.stApp { background: #fff; color: #171717; }
+[data-testid="stSidebar"] { background: #f7f7f8; border-right:1px solid #eee; }
+[data-testid="stHeader"] { background:rgba(255,255,255,.95); }
+[data-testid="stMainBlockContainer"] { max-width:1000px; padding-top:5rem; padding-bottom:12rem; margin-top:0; overflow:visible; }
+/* Keep content in normal flow below Streamlit's fixed header. */
+[data-testid="stBottom"] { padding-bottom:env(safe-area-inset-bottom, 0px); }
+@media (max-width:640px) {
+  [data-testid="stMainBlockContainer"] { padding-top:5.5rem; padding-bottom:14rem; }
+}
+[data-testid="stChatMessage"] { background:transparent; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { flex-direction:row-reverse; margin-left:15%; background:#f4f4f4; border-radius:20px; }
+[data-testid="stChatInput"] { border-radius:20px; }
+[data-testid="stSidebar"] button[kind="primary"] { background:#e5f5ec; color:#167347; }
