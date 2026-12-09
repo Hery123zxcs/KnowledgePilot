@@ -20,7 +20,7 @@ def render(debug):
     st.write('检索实验分析')
     st.caption('文档级召回率不代表答案准确率。无答案题不计入召回均值；耗时包含所有实际检索。')
     base=Path(__file__).resolve().parent
-    files=[p for p in [base/'evaluation_results.json',*sorted((base/'reports').glob('v13_*/retrieval.json'))] if p.exists()]
+    files=[p for p in [base/'public_data'/'retrieval_results.json',base/'evaluation_results.json',*sorted((base/'reports').glob('v13_*/retrieval.json'))] if p.exists()]
     if not files: st.info('尚无逐题实验结果。'); return
     selected=st.selectbox('结果文件',files,format_func=lambda p:str(p.relative_to(base)))
     try: df=normalize(json.loads(selected.read_text(encoding='utf-8')))

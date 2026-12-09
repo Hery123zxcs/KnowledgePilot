@@ -1,0 +1,7 @@
+{
+  "source_sha256": "9aaef626789d6eb567de655a8dfd0551cbaee408dadb74afe0eaf3f6e6453009",
+  "rows": 252,
+  "transformation": "allowlist projection; no metric modification",
+  "history_scan_findings": 0,
+  "history_commits_scanned": 1
+}

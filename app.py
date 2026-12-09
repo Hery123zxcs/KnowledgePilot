@@ -1,6 +1,7 @@
 import time
 import streamlit as st
 from core import Store, answer, APIError
+import public_demo
 
 st.set_page_config(page_title='KnowledgePilot',layout='wide')
 from pathlib import Path
@@ -10,7 +11,12 @@ st.sidebar.caption('V1.3')
 debug=st.sidebar.toggle('开发调试模式',value=False)
 
 @st.cache_resource
-def database(): return Store()
+def database():
+    if not public_demo.enabled(): return Store()
+    db=Store(Path(__file__).parent/'work'/'public_demo_index')
+    for file in (Path(__file__).parent/'examples').glob('*.md'):
+        db.ingest(file.name,file.read_bytes())
+    return db
 try: db=database()
 except Exception as e:
     st.error(f'索引初始化失败：{e}'); st.stop()
@@ -25,6 +31,11 @@ def show(hits):
             st.text(h['text']); st.caption(f"字符起点：{m['start']}；策略：{mode}")
     st.caption('向量分数为余弦相似度；BM25 为词项相关度；混合分数为 RRF（常数60），不同策略分数不可直接比较。')
 if page=='文档管理':
+    if public_demo.enabled():
+        st.info('公开演示仅使用预置虚构资料，不接受访客上传或删除，避免跨访客数据泄露。')
+        for file in (Path(__file__).parent/'examples').glob('*.md'):
+            with st.expander(file.name): st.text(file.read_text(encoding='utf-8'))
+        st.stop()
     size=st.number_input('Chunk Size（Unicode 字符）',100,4000,500)
     overlap=st.number_input('Chunk Overlap（Unicode 字符；PDF 不跨页）',0,1000,80)
     uploads=st.file_uploader('上传 UTF-8 文本或文本型 PDF',type=['pdf','txt','md'],accept_multiple_files=True)
@@ -37,8 +48,10 @@ if page=='文档管理':
         a,b=st.columns([5,1]); a.write(name)
         if b.button('删除',key=digest): db.c.delete(where={'hash':digest}); st.rerun()
 elif page=='知识问答':
-    from chat_ui import chat
-    chat(db,mode,k,debug)
+    if public_demo.enabled(): public_demo.render(db,mode,k)
+    else:
+        from chat_ui import chat
+        chat(db,mode,k,debug)
 elif page=='检索调试':
     q=st.text_input('检索问题')
     if st.button('检索') and q:

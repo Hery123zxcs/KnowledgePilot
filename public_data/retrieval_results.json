@@ -1,0 +1,2522 @@
+[
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.00393810000969097
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0030773000326007605
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0029060000088065863
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0029973000055179
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0026900999946519732
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002840899978764355
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0032831000280566514
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0029941999819129705
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0023736999719403684
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002344299980904907
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0021697000483982265
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002234600018709898
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0025937000173144042
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0027812999906018376
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0026218999992124736
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.0023305999930016696
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.0024027000181376934
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 0.0,
+    "retrieval_seconds": 0.0023871000157669187
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": null,
+    "retrieval_seconds": 0.002452900051139295
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": null,
+    "retrieval_seconds": 0.0025874999701045454
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002550999983213842
+  },
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0024988999939523637
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0024584000348113477
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0023914999910630286
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.00282250001328066
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0024285000399686396
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.003355099994223565
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.00236909999512136
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002388100023381412
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0022782000014558434
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.00217489997157827
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002199099981226027
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0028708999743685126
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002348500012885779
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002344300039112568
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002591199998278171
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002026100002694875
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002119499957188964
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 0.0,
+    "retrieval_seconds": 0.0023969000321812928
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": null,
+    "retrieval_seconds": 0.0022831999813206494
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": null,
+    "retrieval_seconds": 0.002304100024048239
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002279800013639033
+  },
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.04363879997981712
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02448209997965023
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.019908800022676587
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02219310001237318
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0205219000345096
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.023454300011508167
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.025088399997912347
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.030594000010751188
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.024977699969895184
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.020316499983891845
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0242197000188753
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.023585300019476563
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.019753800006583333
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021955100004561245
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.024024499987717718
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.023561500012874603
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02326250000623986
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.020178599981591105
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": null,
+    "retrieval_seconds": 0.023183199984487146
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": null,
+    "retrieval_seconds": 0.026515099976677448
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.02263879997190088
+  },
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022049699968192726
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.025178100040648133
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021406899963039905
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.019147599989082664
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.023960699967574328
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0214700999786146
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022220100043341517
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.026639899995643646
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02548949996707961
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021239300025627017
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.017968000029213727
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.025586100004147738
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022675599961075932
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021458400005940348
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022447100025601685
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02639060001820326
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02749140001833439
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02496629999950528
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": null,
+    "retrieval_seconds": 0.02654149994486943
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": null,
+    "retrieval_seconds": 0.025700600002892315
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02054669999051839
+  },
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02081950003048405
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02670129999751225
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.024392199993599206
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02171000000089407
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.018747399968560785
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.025990900001488626
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.025769100000616163
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.03090610000072047
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.017974300018977374
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.025948300026357174
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022577299969270825
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021375500014983118
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021063200023490936
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.039835200004745275
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.026976099994499236
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.02446300000883639
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.022792300034780055
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02345990005414933
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": null,
+    "retrieval_seconds": 0.022208100010175258
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": null,
+    "retrieval_seconds": 0.021558100008405745
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 200,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.026990999991539866
+  },
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02104329998837784
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.019339699996635318
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.019551999983377755
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021749700012151152
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.023296400031540543
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02064890001202002
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02058420004323125
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02385529997991398
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.024144699971657246
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.027333299978636205
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02462300000479445
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.025425100000575185
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.024626599973998964
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.026810500014107674
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022418899985495955
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.023860500019509345
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.024273700022604316
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.028328799991868436
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": null,
+    "retrieval_seconds": 0.019175999972503632
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": null,
+    "retrieval_seconds": 0.01887120003812015
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 200,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02349380002124235
+  },
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0060588999767787755
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002665499981958419
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0022394999978132546
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0024634000146761537
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0022678999812342227
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002427399973385036
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0022403000039048493
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.004536600026767701
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0029466000269167125
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002243799972347915
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0030593000119552016
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0026201000437140465
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0024929000064730644
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.003473800024949014
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0031410999945364892
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.0023227999918162823
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.0031061999616213143
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.00317360000917688
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": null,
+    "retrieval_seconds": 0.0030698999762535095
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": null,
+    "retrieval_seconds": 0.0040003000176511705
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "bm25",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.0025143000530079007
+  },
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.003220300015527755
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0024434999795630574
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0025384000036865473
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0021906999754719436
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0029142999555915594
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0026555999647825956
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002547799958847463
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0023930000024847686
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002295800019055605
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0022255999501794577
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0028160999645479023
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0024065999896265566
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0025280999834649265
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002544199989642948
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.001990299962926656
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002341300016269088
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.002007699979003519
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0018882000003941357
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": null,
+    "retrieval_seconds": 0.0019505000091157854
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": null,
+    "retrieval_seconds": 0.0027058999985456467
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "bm25",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0028179000364616513
+  },
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0367225999943912
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022657099994830787
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022967099968809634
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02467460004845634
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.028114399989135563
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02086409996263683
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.024625300022307783
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022952000028453767
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.027395300043281168
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02631749998545274
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.01817789999768138
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02464219997636974
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.018581499985884875
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.019959400000516325
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02077210001880303
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02810749999480322
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.026156600040849298
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021289800002705306
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": null,
+    "retrieval_seconds": 0.019252599973697215
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": null,
+    "retrieval_seconds": 0.0210920000099577
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "vector",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.019286700000520796
+  },
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02103880001232028
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.023410499969031662
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.023516899964306504
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02744080004049465
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022088499972596765
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.01946839998709038
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.029262099997140467
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02349550003418699
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02312759996857494
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.020131500030402094
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.024845600011758506
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.025327200011815876
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0234999000094831
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.024634199973661453
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02607929997611791
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.019991000008303672
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02751330001046881
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02700530004221946
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": null,
+    "retrieval_seconds": 0.01873790001263842
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": null,
+    "retrieval_seconds": 0.020415799983311445
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "vector",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.01899569999659434
+  },
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022547399974428117
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02422289998503402
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02158519998192787
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.023558099986985326
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02442269999301061
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.024294599948916584
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021111799986101687
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0209131000447087
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022200599953066558
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.029772399982903153
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02988700004061684
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02217080001719296
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.020842900034040213
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.04174269997747615
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021954099996946752
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.027555199980270118
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.02507770003285259
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02036460000090301
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": null,
+    "retrieval_seconds": 0.02778609999222681
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": null,
+    "retrieval_seconds": 0.023795399989467114
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 500,
+    "overlap": 40,
+    "k": 2,
+    "mode": "hybrid",
+    "document_recall": 0.5,
+    "retrieval_seconds": 0.027872299950104207
+  },
+  {
+    "id": 1,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02377860003616661
+  },
+  {
+    "id": 2,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.023568499949760735
+  },
+  {
+    "id": 3,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021314900019206107
+  },
+  {
+    "id": 4,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02443299995502457
+  },
+  {
+    "id": 5,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.020769499999005347
+  },
+  {
+    "id": 6,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.020450900017749518
+  },
+  {
+    "id": 7,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.026632799999788404
+  },
+  {
+    "id": 8,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021053100004792213
+  },
+  {
+    "id": 9,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.019364100007805973
+  },
+  {
+    "id": 10,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022565699997358024
+  },
+  {
+    "id": 11,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.018391499994322658
+  },
+  {
+    "id": 12,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.022731199976988137
+  },
+  {
+    "id": 13,
+    "category": "单文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021586399991065264
+  },
+  {
+    "id": 14,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0235192000400275
+  },
+  {
+    "id": 15,
+    "category": "概念区分",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.021559199958574027
+  },
+  {
+    "id": 16,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.024786199966911227
+  },
+  {
+    "id": 17,
+    "category": "多文档",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02627779997419566
+  },
+  {
+    "id": 18,
+    "category": "信息冲突",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.0211291000014171
+  },
+  {
+    "id": 19,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": null,
+    "retrieval_seconds": 0.019304500019643456
+  },
+  {
+    "id": 20,
+    "category": "无答案",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": null,
+    "retrieval_seconds": 0.02462410001317039
+  },
+  {
+    "id": 21,
+    "category": "提示词注入",
+    "size": 500,
+    "overlap": 40,
+    "k": 5,
+    "mode": "hybrid",
+    "document_recall": 1.0,
+    "retrieval_seconds": 0.02025080000748858
+  }
+]
