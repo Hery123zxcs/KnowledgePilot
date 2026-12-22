@@ -1,0 +1,8 @@
+flowchart TD
+  N0["文档与字符切分"]
+  N1["Chroma 向量与 BM25"]
+  N2["RRF 融合"]
+  N3["私有 DeepSeek 流式生成"]
+  N4["Cross-Encoder 重排实验（规划）"]
+  N0 --> N1 --> N2 --> N3
+  N2 -.-> N4

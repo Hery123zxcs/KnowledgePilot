@@ -1,4 +1,10 @@
-# KnowledgePilot
+# KnowledgePilot V1.4
+
+[产品架构](portfolio/product.svg) · [技术架构](portfolio/technical.svg) · [业务流程](portfolio/flow.svg) · [评测](portfolio/evaluation.md) · [选型与成本](portfolio/cost.md) · [安全](portfolio/security.md) · [复盘](portfolio/review.md)
+
+私有问答对指代和省略类追问补充上一条用户问题，记录原文、实际检索文本和耗时，无新增模型 Token。该规则不保证能消解复杂指代。公开演示保留实时免费检索，不开放上传和付费生成。
+
+[24 道候选题](portfolio/candidates.json) 覆盖八类场景，均为 AI 生成、待人工审核。历史 252 次检索与新候选集分开统计。[脱敏逐题结果](public_data/retrieval_results.json) 可用于复核策略与参数组合。前后版本没有同条件提升数据。
 
 个人 RAG 知识库助手 · AI 产品经理作品集
 
@@ -8,9 +14,9 @@
 
 四个模块：知识问答、文档管理、检索调试、评测实验。支持文档来源追溯、Vector/BM25/Hybrid对照、参数筛选和真实调用指标导出。
 
-公开Demo默认无需API Key：首次访问自动索引仓库中的虚构示例资料，提供实时检索原文。**这不是实时模型回答，也不是历史回答回放。** 尚无核实后的公开历史回答资料，因此不伪造回放。公开模式不接受上传或删除，不提供付费模型调用；访客不会共享私人上传文件或使用作者密钥。
+公开 Demo 首次访问自动索引虚构资料，支持免费实时检索与单独标注的历史模型回答回放。禁止访客上传、删除和付费生成。
 
-普通/深度推理的真实Token、耗时及成本对照尚未收集齐全，不展示模拟比较。私有模式可导出逐轮实际实验记录，缺失Token或可靠价格时保持null。
+同一 deepseek-flash 的 [六次真实调用](portfolio/paired.json) 中，普通与推理模式平均生成耗时分别为 0.752 秒和 0.911 秒。每模式仅三题，不能外推。价格未核实，保留 Token 和成本公式。
 
 ## 界面截图
 
@@ -36,7 +42,7 @@ flowchart LR
 
 在线评测读取public_data/retrieval_results.json，数据由真实evaluation_results.json字段白名单投影生成，没有修改数值。来源文件SHA256记录于public_data/provenance.json；原始实验文件不公开且不覆盖。
 
-页面按选定参数计算文档级召回百分比与平均检索毫秒。**文档级召回率不是答案准确率**；无答案题不参与召回均值。人工质量、安全性评分及模型对照尚未完成，不声称准确率或性能提升。
+两份历史记录核验得出平均文档级召回率 Vector 98.68%、BM25 94.08%、Hybrid 96.05%。无答案题不参与均值。召回率不代表答案准确率。[验收报告](portfolio/delivery.md)
 
 ## 部署与本地运行
 

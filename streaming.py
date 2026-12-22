@@ -30,8 +30,13 @@ def bounded_history(history, limit=6000):
     return list(reversed(selected))
 
 def retrieval_question(question, history):
-    previous=[m['content'] for m in bounded_history(history,2000) if m['role']=='user']
-    return '\n'.join(previous[-2:]+[question])
+    try:
+        previous=[m['content'] for m in bounded_history(history,2000) if m['role']=='user']
+        if previous and re.search(r'^(它|该|那|这|还有|其|分别|前者|后者)|呢[？?]?$',question.strip()):
+            return previous[-1][-180:]+' '+question
+    except (TypeError,AttributeError,KeyError):
+        pass
+    return question
 
 def generate(question, hits, on_text, reasoning=False, model=None, history=None):
     if not hits:

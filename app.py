@@ -7,7 +7,7 @@ st.set_page_config(page_title='KnowledgePilot',layout='wide')
 from pathlib import Path
 st.markdown('<style>'+Path(__file__).with_name('theme.css').read_text(encoding='utf-8')+'</style>',unsafe_allow_html=True)
 st.sidebar.title('KnowledgePilot')
-st.sidebar.caption('V1.3')
+st.sidebar.caption('V1.4')
 debug=st.sidebar.toggle('开发调试模式',value=False)
 
 @st.cache_resource

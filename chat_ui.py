@@ -53,12 +53,14 @@ def chat(db, mode, k, debug):
                 state.caption('正在检索…')
                 started=time.perf_counter()
                 query=retrieval_question(q,history)
+                rewrite_seconds=time.perf_counter()-started
                 hits=db.search(query,task['k'],task['mode'],task['scope'])
                 retrieval_seconds=time.perf_counter()-started
                 state.caption('正在生成…（流式预览，完成后校验引用）')
                 generation_start=time.perf_counter()
                 result=generate(q,hits,lambda s:preview.markdown(s+' ▌'),task['reasoning'],task['model'],history)
                 metrics=record(task,result,retrieval_seconds,time.perf_counter()-started)
+                metrics.update(original_query=redact(q),retrieval_query=redact(query),rewrite_seconds=rewrite_seconds,rewrite_tokens=0)
                 st.session_state.experiments.append(metrics)
                 st.session_state.messages.append(dict(role='assistant',content=result['text'],hits=hits,citations=result['citations'],metrics=metrics))
                 state.empty(); preview.empty()
