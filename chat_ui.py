@@ -8,6 +8,8 @@ import json
 
 def render_message(message, debug):
     with st.chat_message(message['role']):
+        if message['role']=='assistant' and not message.get('failed'):
+            st.caption('模型生成 · 已保存的对话内容，请展开下方引用核对')
         st.markdown(message['content'])
         for number in message.get('citations',[]):
             h=message['hits'][number-1]; m=h['metadata']
@@ -36,7 +38,9 @@ def chat(db, mode, k, debug):
     docs={m['hash']:m['name'] for m in db.c.get()['metadatas']}
     scope=st.sidebar.multiselect('文档范围（留空为全部）',list(docs),format_func=lambda h:docs[h]+' · '+h[:6])
     for message in st.session_state.messages: render_message(message,debug)
-    if not st.session_state.messages: st.markdown('### 有什么想从文档中了解的？')
+    if not st.session_state.messages:
+        st.subheader('可以这样提问')
+        st.write('这份文档的主要结论是什么？　·　哪些条款存在冲突？　·　有哪些办理时限？')
     q=st.chat_input('向知识库提问，或继续追问…',disabled=st.session_state.pending is not None,max_chars=4000)
     if q and st.session_state.pending is None:
         st.session_state.pending={'q':q,'mode':mode,'k':k,'model':model,'reasoning':reasoning,'scope':scope}

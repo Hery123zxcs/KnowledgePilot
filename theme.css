@@ -1,13 +1,25 @@
-.stApp { background: #fff; color: #171717; }
-[data-testid="stSidebar"] { background: #f7f7f8; border-right:1px solid #eee; }
-[data-testid="stHeader"] { background:rgba(255,255,255,.95); }
-[data-testid="stMainBlockContainer"] { max-width:1000px; padding-top:5rem; padding-bottom:12rem; margin-top:0; overflow:visible; }
-/* Keep content in normal flow below Streamlit's fixed header. */
-[data-testid="stBottom"] { padding-bottom:env(safe-area-inset-bottom, 0px); }
-@media (max-width:640px) {
-  [data-testid="stMainBlockContainer"] { padding-top:5.5rem; padding-bottom:14rem; }
-}
-[data-testid="stChatMessage"] { background:transparent; }
-[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { flex-direction:row-reverse; margin-left:15%; background:#f4f4f4; border-radius:20px; }
-[data-testid="stChatInput"] { border-radius:20px; }
-[data-testid="stSidebar"] button[kind="primary"] { background:#e5f5ec; color:#167347; }
+/* Business workspace */
+:root{--navy:#263B3B;--line:#E6EBEA;--surface:#fff;--muted:#718080}
+.stApp{background:#F4F6F7;color:#263B3B;font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif}
+[data-testid=stSidebar]{background:white;border-right:1px solid #E6EBEA}
+[data-testid=stSidebar] [role=radiogroup] label{border-radius:9px;padding:9px 12px;width:100%}
+[data-testid=stSidebar] [role=radiogroup] label:has(input:checked){background:#E5F2EF;color:#087F78}
+[data-testid=stSidebar] [role=radiogroup] label:has(input:checked) p{color:#087F78;font-weight:600}
+[data-testid=stSidebar] [role=radiogroup] label:hover{background:#f4f6f7}
+[data-testid=stVerticalBlockBorderWrapper]>div:first-child,[data-testid=stVerticalBlock][data-border=true],div[data-testid=stMetric]{background:white;border-radius:14px}
+div[data-testid=stMetric]{border:1px solid #E6EBEA;padding:16px;min-height:106px}
+.stApp button[kind=primary]{background:#087F78;color:white;border:1px solid #087F78}
+.stApp button[kind=primary]:hover{background:#056c65}
+.stApp button[kind=secondary]{background:white;color:#263B3B;border-color:#d5e3df}
+.brand,.brand span,.topline,.pill,.eyebrow,.footer-note{color:#263B3B}
+.brand span{background:#087F78;color:white}
+.pill{background:#E5F2EF;color:#087F78}
+.stApp .block-container{max-width:1500px;padding:3rem 2.6rem}
+h1{letter-spacing:-.6px;font-size:29px!important}
+h2{font-size:21px!important} h3{font-size:17px!important}
+
+.stApp .block-container{max-width:1080px;padding-top:5rem;padding-bottom:10rem}
+[data-testid=stChatMessage], [data-testid=stExpander]{background:white;border-radius:14px}
+[data-testid=stChatMessage]:has([data-testid=stChatMessageAvatarUser]){background:#E5F2EF}
+.mode{color:#087F78;background:#E5F2EF;padding:6px 12px;border-radius:8px;font-weight:600}
+@media(max-width:700px){.stApp .block-container{padding:5rem 1rem 11rem}}

@@ -31,6 +31,7 @@ class Regression(unittest.TestCase):
         self.assertEqual(result['citations'],[1])
     def test_invalid_citation(self):
         with self.assertRaises(streaming.APIError): self.run_stream('答案[9]')
+    @patch.dict('os.environ', {'KNOWLEDGEPILOT_PRIVATE_MODE':'true'})
     def test_ui(self):
         from streamlit.testing.v1 import AppTest
         store=MagicMock(); store.c.get.return_value={'metadatas':[]}

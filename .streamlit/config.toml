@@ -1,0 +1,17 @@
+[theme]
+base="light"
+primaryColor="#087F78"
+backgroundColor="#F4F6F7"
+secondaryBackgroundColor="#FFFFFF"
+textColor="#263B3B"
+borderColor="#E6EBEA"
+dataframeBorderColor="#E6EBEA"
+dataframeHeaderBackgroundColor="#E5F2EF"
+greenColor="#16866F"
+orangeColor="#D99A35"
+redColor="#D65B5B"
+showWidgetBorder=true
+[theme.sidebar]
+backgroundColor="#FFFFFF"
+secondaryBackgroundColor="#F4F6F7"
+textColor="#263B3B"

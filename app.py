@@ -7,8 +7,8 @@ st.set_page_config(page_title='KnowledgePilot',layout='wide')
 from pathlib import Path
 st.markdown('<style>'+Path(__file__).with_name('theme.css').read_text(encoding='utf-8')+'</style>',unsafe_allow_html=True)
 st.sidebar.title('KnowledgePilot')
-st.sidebar.caption('V1.4')
-debug=st.sidebar.toggle('开发调试模式',value=False)
+st.sidebar.caption('知识工作台　/　V1.4')
+debug=st.sidebar.toggle('开发调试模式',value=False,key='kp_debug')
 
 @st.cache_resource
 def database():
@@ -48,9 +48,12 @@ if page=='文档管理':
         a,b=st.columns([5,1]); a.write(name)
         if b.button('删除',key=digest): db.c.delete(where={'hash':digest}); st.rerun()
 elif page=='知识问答':
+    st.header('知识问答')
+    st.caption('从文档中查找信息，展开编号证据核对原文，遇到冲突时请回到来源确认。')
     if public_demo.enabled(): public_demo.render(db,mode,k)
     else:
         from chat_ui import chat
+        st.info('本地问答 · 检索后请求真实模型生成，可能产生费用。引用校验完成后可核对原文。')
         chat(db,mode,k,debug)
 elif page=='检索调试':
     q=st.text_input('检索问题')
