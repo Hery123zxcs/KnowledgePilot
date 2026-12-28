@@ -349,3 +349,56 @@
 /* Streamlit reserves 96px below sidebar user content; reclaim it so the
    pinned foot actually sits at the bottom edge. */
 .stApp [data-testid=stSidebarUserContent]{padding-bottom:16px}
+
+/* --- 2026-12-28 sidebar foot pinning hardening ---
+   Online the settings row sat mid-sidebar with blank space below: during a
+   Cloud hot-reload the new app.py/theme.css can pair with the previous
+   conversation_ui module (settings rendered as the last nav row, no
+   sidebar_foot), and the in-flow pin also depended on one flex link
+   (sidebar_scroll's wrapper flexing) with no margin-top:auto fallback.
+   Fix in layers, none of which needs the exact wrapper testids:
+   1. every ancestor wrapper of sidebar_foot (matched by :has ancestry, so
+      extra or renamed wrappers cannot break the chain) is a stretching
+      flex column;
+   2. the foot wrapper itself gets margin-top:auto, so it pins to the
+      bottom even if the middle scroll area stops flexing;
+   3. the pre-pin fallback layout (settings = last row of workspace_nav,
+      not inside sidebar_scroll) is pinned the same way. */
+.stApp [data-testid=stSidebarContent]{min-height:0}
+.stApp [data-testid=stSidebarUserContent]{min-height:0}
+.stApp [data-testid=stSidebar] div:has(>div>.st-key-sidebar_foot),
+.stApp [data-testid=stSidebar] div:has(>div>div>.st-key-sidebar_foot),
+.stApp [data-testid=stSidebar] div:has(>div>div>div>.st-key-sidebar_foot),
+.stApp [data-testid=stSidebar] div:has(>div>div>div>div>.st-key-sidebar_foot){
+  display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.stApp [data-testid=stSidebar] div:has(>.st-key-sidebar_foot){
+  flex:0 0 auto;order:99;margin-top:auto}
+.stApp .st-key-sidebar_foot{margin-top:auto}
+.stApp [data-testid=stSidebar] div:has(>.st-key-sidebar_scroll){
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.stApp [data-testid=stSidebar] div:has(>.st-key-sidebar_head){flex:0 0 auto}
+/* fallback layout only: workspace_nav outside sidebar_scroll stretches,
+   recent threads scroll inside it, settings (last row) pins to the bottom */
+.stApp .st-key-workspace_nav{flex:1 1 auto;min-height:0;overflow:hidden}
+.stApp .st-key-workspace_nav>:last-child{
+  margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.stApp div:has(>.st-key-recent_threads){
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.stApp .st-key-recent_threads{flex:1 1 auto;min-height:0;overflow-y:auto}
+/* current layout: workspace_nav lives inside the scrolling middle and
+   must keep its natural height there */
+.stApp .st-key-sidebar_scroll .st-key-workspace_nav{
+  flex:none;min-height:0;overflow:visible}
+.stApp .st-key-sidebar_scroll .st-key-workspace_nav>:last-child{
+  margin-top:0;border-top:0;padding-top:0}
+.stApp .st-key-sidebar_scroll div:has(>.st-key-recent_threads){
+  flex:none;display:block}
+.stApp .st-key-sidebar_scroll .st-key-recent_threads{
+  flex:none;min-height:0;overflow:visible}
+/* top of the chain: anchor the sidebar content box to the sidebar section
+   itself (100dvh above), so no intermediate height:100% link can collapse */
+.stApp [data-testid=stSidebar]{position:relative}
+.stApp [data-testid=stSidebarContent]{position:absolute;inset:0;height:auto!important;min-height:0}
+/* reclaim Streamlit's 96px reserve below user content without its testid:
+   this ancestry depth is exactly the user-content box */
+.stApp [data-testid=stSidebar] div:has(>div>div>div>.st-key-sidebar_foot){padding-bottom:16px}

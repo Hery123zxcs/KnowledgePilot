@@ -49,11 +49,15 @@ if console:
         page=st.sidebar.radio('开发管理',allowed,format_func=label,key=nav)
 else:
     foot='临时工作区 · 刷新或断开后资料可能丢失，请勿上传敏感信息。' if temporary else None
-    try:
+    # Streamlit Cloud hot-reload can briefly pair a new app.py with a cached
+    # older conversation_ui module during deployment. Pick the call by
+    # signature up front: catching TypeError instead would also mask real
+    # errors inside navigation and re-render widgets already on the page.
+    # theme.css pins the settings row in both layouts.
+    import inspect
+    if len(inspect.signature(conversation_ui.navigation).parameters)>=3:
         page=conversation_ui.navigation(db,products,foot)
-    except TypeError:
-        # Streamlit Cloud hot-reload can briefly pair a new app.py with a
-        # cached older conversation_ui module during deployment.
+    else:
         page=conversation_ui.navigation(db,products)
 if page not in allowed or (page in tools and not developer):
     st.error('当前模式不可访问此页面。')
