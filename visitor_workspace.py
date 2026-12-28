@@ -57,6 +57,39 @@ def encoder_store():
     from core import Store
     return _owner.submit(Store,volatile=True).result()
 
+def ensure_xiaohongshu_seed(c):
+    """Idempotently add the Xiaohongshu rules base to an existing workspace.
+
+    Workspaces are cached per session, so sessions created before this seed
+    existed never re-run create(); app.py calls this once per session.
+    Returns True when the base was added. Never overwrites user data: an
+    existing base with the same name is left untouched, and a workspace at
+    its base/document limit simply skips seeding instead of failing.
+    """
+    with LOCK:
+        if any(b['name']=='小红书规则' for b in c.bases()):
+            return False
+        files=sorted(Path(__file__).with_name('examples_xiaohongshu').glob('*.md'))
+        if not files:
+            return False
+        try:
+            x=c.save('小红书规则','小红书官方社区规范（公开原文）')
+        except ValueError:
+            return False
+        try:
+            for f in files:
+                c.upload(x,f.name,f.read_bytes())
+        except ValueError:
+            # Workspace at its document limit: keep user data, skip seeding.
+            try: c.remove_base(x)
+            except Exception: pass
+            return False
+        except BaseException:
+            try: c.remove_base(x)
+            except Exception: pass
+            raise
+        return True
+
 def create(store):
     if not slots.acquire(blocking=False):
         raise OverflowError('临时工作区已满，请稍后重试。')
@@ -74,9 +107,7 @@ def create(store):
         for f in sorted(Path(__file__).with_name('examples').glob('*.md')):
             c.upload(k,f.name,f.read_bytes())
         # Real public rules as a second seeded base (official text, see file header).
-        x=c.save('小红书规则','小红书官方社区规范（公开原文）')
-        for f in sorted(Path(__file__).with_name('examples_xiaohongshu').glob('*.md')):
-            c.upload(x,f.name,f.read_bytes())
+        ensure_xiaohongshu_seed(c)
         return c
     except BaseException:
         release(c)
