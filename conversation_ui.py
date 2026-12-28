@@ -69,28 +69,35 @@ def choose(cid=None):
     st.session_state.update(cid=cid,kp_product='知识问答',pending=None,confirm_chat=None)
     st.session_state.pop('last_answer',None)
 
-def navigation(c,products):
+def navigation(c,products,foot_note=None):
     import conversations as cv
     s=st.session_state
     page=s.setdefault('kp_product',products[0])
-    with st.sidebar.container(key='workspace_nav'):
-        icons={'知识问答':':material/forum:','知识库':':material/database:','问答历史':':material/history:','我的收藏':':material/bookmark:','系统设置':':material/settings:'}
-        def link(name):
-            st.button(name,key='nav_'+name,width='stretch',type='primary' if page==name else 'secondary',
-                      icon=icons.get(name),on_click=lambda:s.update(kp_product=name,detail=None,edit_base=None))
-        link(products[0])
-        head,add=st.columns([4,1],vertical_alignment='center')
-        head.caption('最近对话')
-        add.button('＋',help='新建对话',on_click=choose,width='stretch')
-        with st.container(key='recent_threads'):
-            threads=cv.recent(c)
-            if not threads: st.caption('暂无对话，提问后会显示在这里。')
-            for t in threads:
-                title=t['title']
-                short=re.sub(r'([\\`*_{}\[\]()#+!|<>])',r'\\\1',title[:14])
-                st.button(short+('…' if len(title)>14 else ''),key='recent_'+t['id'],width='stretch',
-                          type='primary' if page==products[0] and t['id']==s.get('cid') else 'secondary',on_click=choose,args=(t['id'],))
-        for name in products[1:]: link(name)
+    icons={'知识问答':':material/forum:','知识库':':material/database:','问答历史':':material/history:','我的收藏':':material/bookmark:','系统设置':':material/settings:'}
+    def link(name):
+        st.button(name,key='nav_'+name,width='stretch',type='primary' if page==name else 'secondary',
+                  icon=icons.get(name),on_click=lambda:s.update(kp_product=name,detail=None,edit_base=None))
+    # Middle of the sidebar scrolls as one area; recent conversations expand
+    # naturally inside it instead of living in their own small scroll box.
+    with st.sidebar.container(key='sidebar_scroll'):
+        with st.container(key='workspace_nav'):
+            link(products[0])
+            head,add=st.columns([4,1],vertical_alignment='center')
+            head.caption('最近对话')
+            add.button('＋',help='新建对话',on_click=choose,width='stretch')
+            with st.container(key='recent_threads'):
+                threads=cv.recent(c)
+                if not threads: st.caption('暂无对话，提问后会显示在这里。')
+                for t in threads:
+                    title=t['title']
+                    short=re.sub(r'([\\`*_{}\[\]()#+!|<>])',r'\\\1',title[:14])
+                    st.button(short+('…' if len(title)>14 else ''),key='recent_'+t['id'],width='stretch',
+                              type='primary' if page==products[0] and t['id']==s.get('cid') else 'secondary',on_click=choose,args=(t['id'],))
+            for name in products[1:-1]: link(name)
+    # Settings + workspace note stay pinned to the sidebar bottom.
+    with st.sidebar.container(key='sidebar_foot'):
+        link(products[-1])
+        if foot_note: st.caption(foot_note)
     return page
 
 def history(c):

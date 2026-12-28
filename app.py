@@ -44,7 +44,12 @@ label=lambda n: '检索测试' if n=='检索调试' else n
 nav='kp_nav' if console else 'kp_product'
 if st.session_state.get(nav) not in [None,*allowed]:
     st.session_state.pop(nav)
-page=st.sidebar.radio('开发管理',allowed,format_func=label,key=nav) if console else conversation_ui.navigation(db,products)
+if console:
+    with st.sidebar.container(key='sidebar_scroll'):
+        page=st.sidebar.radio('开发管理',allowed,format_func=label,key=nav)
+else:
+    page=conversation_ui.navigation(db,products,
+        '临时工作区 · 刷新或断开后资料可能丢失，请勿上传敏感信息。' if temporary else None)
 if page not in allowed or (page in tools and not developer):
     st.error('当前模式不可访问此页面。')
     st.stop()
@@ -56,9 +61,6 @@ if state.get('workspace_id',workspace_id)!=workspace_id:
     st.rerun()
 state.workspace_id=workspace_id
 state.temporary=temporary
-if temporary:
-    with st.sidebar.container(key='sidebar_foot'):
-        st.caption('临时工作区 · 刷新或断开后资料可能丢失，请勿上传敏感信息。')
 mode,k='hybrid',5
 debug=False
 if developer:

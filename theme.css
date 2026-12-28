@@ -320,3 +320,32 @@
 .stApp [class*="st-key-kp_history_rows"] [data-testid=stMarkdownContainer] p{
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .stApp .st-key-doc_rows [data-testid=stColumn]{min-width:0}
+
+/* --- 2026-12-28 sidebar layout fix (blair clarification) ---
+   Head pinned top, settings+note pinned to the very bottom, and the whole
+   middle (nav + recent conversations) scrolls as one area. Recent threads
+   expand naturally; no small inner scroll box showing one row at a time. */
+.stApp [data-testid=stSidebar]{height:100dvh!important}
+.stApp [data-testid=stSidebar]>div:first-child{height:100%}
+.stApp [data-testid=stSidebarContent]{height:100%}
+.stApp [data-testid=stLayoutWrapper]:has(>.st-key-sidebar_scroll){flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.stApp .st-key-sidebar_scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:2px}
+.stApp .st-key-workspace_nav{flex:none;min-height:0;overflow:visible}
+.stApp .st-key-workspace_nav > :last-child{margin-top:0;border-top:0;padding-top:0}
+.stApp [data-testid=stLayoutWrapper]:has(>.st-key-recent_threads){flex:none;display:block}
+.stApp .st-key-recent_threads{flex:none;min-height:0;max-height:none;overflow:visible;padding-left:12px}
+.stApp [data-testid=stLayoutWrapper]:has(>.st-key-sidebar_foot){flex:0 0 auto;order:99}
+.stApp .st-key-sidebar_foot{flex:0 0 auto;border-top:1px solid var(--line);padding-top:8px;background:var(--side)}
+.stApp .st-key-sidebar_foot button{justify-content:flex-start;color:var(--ink);background:transparent;border:0;
+  text-align:left;border-radius:6px;min-height:44px;width:100%}
+.stApp .st-key-sidebar_foot button>div{width:100%;justify-content:flex-start;text-align:left}
+.stApp .st-key-sidebar_foot button p{font-weight:400;text-align:left}
+.stApp .st-key-sidebar_foot button[kind=primary]{background:var(--chip);color:var(--accent)}
+.stApp .st-key-sidebar_foot button[kind=primary] p{font-weight:650;color:var(--accent)}
+@media(hover:hover) and (pointer:fine){
+  .stApp .st-key-sidebar_foot button:hover{background:var(--soft)}
+}
+/* Streamlit reserves 96px below sidebar user content; reclaim it so the
+   pinned foot actually sits at the bottom edge. */
+.stApp [data-testid=stSidebarUserContent]{padding-bottom:16px}
