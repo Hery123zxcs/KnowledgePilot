@@ -102,9 +102,11 @@ def chat(c, mode, k, debug):
                 with st.container(key='kp_followups',horizontal=True):
                     for choice in ('违反会怎么处罚？','有例外情况吗？','展开说明'):
                         if st.button(choice,key='followup_'+choice): q=choice
-            q=q or st.chat_input('向知识库提问，或继续追问…',disabled=bool(task),max_chars=1200)
             if messages and messages[-1]['failed'] and not task and st.button('重试'):
                 q=messages[-2]['content']
+        # Root-level chat_input docks to Streamlit's fixed bottom bar;
+        # inside kp_thread it would scroll away with the conversation.
+        q=q or st.chat_input('向知识库提问，或继续追问…',disabled=bool(task),max_chars=1200)
     if q and not task:
         if not cid:
             try: cid=cv.create(c,base,ids,q)
