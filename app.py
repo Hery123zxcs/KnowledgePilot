@@ -36,12 +36,13 @@ except ValueError as exc:
     st.stop()
 except Exception:
     st.error('索引初始化失败，请检查知识库目录和模型资源。'); st.stop()
-# Session-cached workspaces created before the Xiaohongshu seed existed do
-# not re-run create(); backfill once per session (flag also lets a user
-# delete the seeded base without it resurrecting on the next rerun).
-if temporary and not st.session_state.get('kp_xhs_seed_checked'):
-    st.session_state['kp_xhs_seed_checked']=True
-    _ensure=getattr(visitor_workspace,'ensure_xiaohongshu_seed',None)
+# Session-cached workspaces created before the rules seeds existed do
+# not re-run create(); clean the old example seed and backfill the rules
+# bases once per session (flag also lets a user delete a seeded base
+# without it resurrecting on the next rerun).
+if temporary and not st.session_state.get('kp_rule_seeds_checked'):
+    st.session_state['kp_rule_seeds_checked']=True
+    _ensure=getattr(visitor_workspace,'ensure_rule_seeds',None)
     if _ensure is not None:
         try: _ensure(db)
         except Exception: pass

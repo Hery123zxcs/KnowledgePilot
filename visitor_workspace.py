@@ -57,23 +57,28 @@ def encoder_store():
     from core import Store
     return _owner.submit(Store,volatile=True).result()
 
-def ensure_xiaohongshu_seed(c):
-    """Idempotently add the Xiaohongshu rules base to an existing workspace.
+RULE_SEEDS=(
+    ('小红书规则','小红书官方社区规范（公开原文）','examples_xiaohongshu'),
+    ('抖音规则','抖音官方社区自律公约（公开原文）','examples_douyin'),
+)
 
-    Workspaces are cached per session, so sessions created before this seed
+def _ensure_seed(c,name,description,dirname):
+    """Idempotently add one seeded rules base to an existing workspace.
+
+    Workspaces are cached per session, so sessions created before a seed
     existed never re-run create(); app.py calls this once per session.
     Returns True when the base was added. Never overwrites user data: an
     existing base with the same name is left untouched, and a workspace at
     its base/document limit simply skips seeding instead of failing.
     """
     with LOCK:
-        if any(b['name']=='小红书规则' for b in c.bases()):
+        if any(b['name']==name for b in c.bases()):
             return False
-        files=sorted(Path(__file__).with_name('examples_xiaohongshu').glob('*.md'))
+        files=sorted(Path(__file__).with_name(dirname).glob('*.md'))
         if not files:
             return False
         try:
-            x=c.save('小红书规则','小红书官方社区规范（公开原文）')
+            x=c.save(name,description)
         except ValueError:
             return False
         try:
@@ -81,14 +86,53 @@ def ensure_xiaohongshu_seed(c):
                 c.upload(x,f.name,f.read_bytes())
         except ValueError:
             # Workspace at its document limit: keep user data, skip seeding.
-            try: c.remove_base(x)
+            try:
+                for d in c.docs(x): c.remove_doc(x,d['id'])
+                c.remove_base(x)
             except Exception: pass
             return False
         except BaseException:
-            try: c.remove_base(x)
+            try:
+                for d in c.docs(x): c.remove_doc(x,d['id'])
+                c.remove_base(x)
             except Exception: pass
             raise
         return True
+
+def ensure_xiaohongshu_seed(c):
+    return _ensure_seed(c,*RULE_SEEDS[0])
+
+def ensure_douyin_seed(c):
+    return _ensure_seed(c,*RULE_SEEDS[1])
+
+def cleanup_example_seed(c):
+    """Remove the old seeded example base/docs from an existing workspace.
+
+    Only the untouched seed is removed: the base must still be named
+    默认知识库 with description 示例文档, and a document is deleted only
+    when its name and content hash match a bundled example file. User
+    documents in that base (or anywhere else) are kept; if any remain,
+    the base itself is kept too. Idempotent.
+    """
+    import hashlib
+    with LOCK:
+        examples={f.name:hashlib.sha256(f.read_bytes()).hexdigest()
+                  for f in Path(__file__).with_name('examples').glob('*.md')}
+        removed=False
+        for b in c.bases():
+            if b['name']!='默认知识库' or b.get('description')!='示例文档':
+                continue
+            for d in c.docs(b['id']):
+                if examples.get(d['file_name'])==d['file_hash']:
+                    c.remove_doc(b['id'],d['id']); removed=True
+            if not c.docs(b['id']):
+                c.remove_base(b['id']); removed=True
+        return removed
+
+def ensure_rule_seeds(c):
+    """Drop the example seed, then backfill both real rules bases."""
+    cleanup_example_seed(c)
+    return [ensure_xiaohongshu_seed(c),ensure_douyin_seed(c)]
 
 def create(store):
     if not slots.acquire(blocking=False):
@@ -103,11 +147,9 @@ def create(store):
         raise
     try:
         migrate(c)
-        k=c.save('默认知识库','示例文档')
-        for f in sorted(Path(__file__).with_name('examples').glob('*.md')):
-            c.upload(k,f.name,f.read_bytes())
-        # Real public rules as a second seeded base (official text, see file header).
+        # Only real public rules are seeded (official text, see file headers).
         ensure_xiaohongshu_seed(c)
+        ensure_douyin_seed(c)
         return c
     except BaseException:
         release(c)

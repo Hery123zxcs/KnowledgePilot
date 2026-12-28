@@ -66,7 +66,7 @@ def chat(c, mode, k, debug):
             st.html('<div class="kp-examples-label">可以这样问</div>')
             with st.container(key='kp_examples'):
                 cols=st.columns(3)
-                for col,(tag,choice) in zip(cols,(('总结','这份文档的主要结论是什么？'),('核对','哪些条款存在冲突？'),('查询','有哪些办理时限？'))):
+                for col,(tag,choice) in zip(cols,(('导流','在小红书上发微信号可以吗？'),('宣传','笔记里写全网最低价违规吗？'),('处置','哪些内容会被限制展示？'))):
                     if col.button(tag+'  \n'+choice,key='example_'+tag,width='stretch'): q=choice
             from html import escape
             chips=''.join(f'<span class="kp-chip"><b>{escape(d["file_type"].upper())}</b>{escape(d["file_name"])}</span>' for d in docs.values())
@@ -100,7 +100,7 @@ def chat(c, mode, k, debug):
                 return
             if messages and not messages[-1]['failed'] and not task:
                 with st.container(key='kp_followups',horizontal=True):
-                    for choice in ('展开说明','有哪些办理时限？','与上一版有何不同？'):
+                    for choice in ('违反会怎么处罚？','有例外情况吗？','展开说明'):
                         if st.button(choice,key='followup_'+choice): q=choice
             q=q or st.chat_input('向知识库提问，或继续追问…',disabled=bool(task),max_chars=1200)
             if messages and messages[-1]['failed'] and not task and st.button('重试'):
