@@ -440,3 +440,37 @@
 /* foot shares the scroll area's 2px scrollbar reserve so its rows end
    on the same right edge as the nav rows */
 .stApp .st-key-sidebar_foot{margin-right:2px}
+
+/* --- 2026-12-28 knowledge-base list rows (blair approved mockup) ---
+   Full-width rows, not cards: icon+name | description | status badge |
+   count/updated | actions right. Hairline dividers, hover wash. */
+.stApp .st-key-kb_rows{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:0;gap:0;overflow:hidden;font-variant-numeric:tabular-nums}
+.stApp [class*="st-key-kb_row_"]{padding:10px 16px;gap:8px;border-bottom:1px solid var(--line)}
+.stApp .st-key-kb_rows>[data-testid=stLayoutWrapper]:last-child [class*="st-key-kb_row_"],
+.stApp .st-key-kb_rows>[class*="st-key-kb_row_"]:last-child{border-bottom:0}
+@media(hover:hover) and (pointer:fine){
+  .stApp [class*="st-key-kb_row_"]:hover{background:var(--soft)}
+}
+.kb-row-name{display:flex;align-items:center;gap:12px;min-width:0}
+.kb-row-icon .material-symbols-rounded{font-size:20px;line-height:1}
+.kb-row-icon{flex:0 0 40px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:8px;color:var(--sub);background:var(--bg)}
+.kb-row-name strong{color:var(--ink);font-size:16px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kb-row-desc{color:var(--sub);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.stApp [class*="st-key-kb_row_"] [data-testid=stColumn]{min-width:0}
+.stApp [class*="st-key-kb_row_"] .meta{white-space:nowrap}
+.stApp [class*="st-key-kb_row_"] .kp-badge{border-color:transparent;background:var(--soft)}
+.stApp [class*="st-key-kb_row_"] .kp-badge.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.stApp [class*="st-key-kb_row_"] .kp-badge.warn{background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.stApp [class*="st-key-kb_row_"] .kp-badge.bad{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.stApp [class*="st-key-kb_actions_"]{justify-content:flex-end}
+.stApp [class*="st-key-kb_row_"] button[kind=secondary]{border:0;background:transparent;
+  min-height:44px;padding:0 10px;color:var(--ink)}
+.stApp [class*="st-key-kb_row_"] [class*="st-key-remove_"] button{color:var(--bad)}
+@media(hover:hover) and (pointer:fine){
+  .stApp [class*="st-key-kb_row_"] button[kind=secondary]:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+}
+@media(max-width:900px){
+  .stApp [class*="st-key-kb_row_"] .meta{white-space:normal}
+}

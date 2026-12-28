@@ -82,24 +82,28 @@ def page(c):
         st.info('暂无知识库，请先创建。');return
     matches=[x for x in bases if query.casefold() in (x['name']+' '+(x['description'] or '')).casefold()]
     if not matches: st.caption('没有匹配的知识库。')
-    for i,x in enumerate(matches):
-        if i%2==0: cols=st.columns(2)
-        k=x['id']
-        with cols[i%2].container(key='kb_card_'+k):
-            st.text(x['name'])
-            st.caption(x['description'] or '暂无描述')
-            st.html(badge(x['status'])+f' <span class="meta">{x["document_count"]} 个文档 · 更新于 {escape(fmt_time(x["updated_at"]))}</span>')
-            with st.container(horizontal=True,gap='xsmall'):
-                st.button('查看',key='view_'+k,on_click=open_base,args=(k,))
-                st.button('编辑',key='edit_'+k,on_click=lambda i=k:s.update(edit_base=i,confirm_base=None))
-                if st.button('删除',key='remove_'+k): s.confirm_base=k
-            if s.get('confirm_base')==k:
-                if x['document_count']:
-                    st.warning('库中仍有文档，请逐份确认删除后再删除知识库。')
-                else:
-                    st.warning('删除后无法恢复该库。关联对话将仅可回看，收藏快照保留。')
-                    if st.button('确认删除知识库'): action(lambda:c.remove_base(k))
-                if st.button('取消删除'): s.confirm_base=None;st.rerun()
+    icon='<img alt="" width="20" height="20" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%235B6472%27%20stroke-width%3D%271.8%27%3E%3Cellipse%20cx%3D%2712%27%20cy%3D%275%27%20rx%3D%278%27%20ry%3D%273%27/%3E%3Cpath%20d%3D%27M4%205v14c0%201.7%203.6%203%208%203s8-1.3%208-3V5%27/%3E%3Cpath%20d%3D%27M4%2012c0%201.7%203.6%203%208%203s8-1.3%208-3%27/%3E%3C/svg%3E">'
+    with st.container(key='kb_rows'):
+        for x in matches:
+            k=x['id']
+            with st.container(key='kb_row_'+k):
+                cols=st.columns([2.2,1.7,1.1,2.4,1.7],vertical_alignment='center')
+                cols[0].html(f'<div class="kb-row-name"><span class="kb-row-icon">{icon}</span>'
+                             f'<strong>{escape(x["name"])}</strong></div>')
+                cols[1].html(f'<span class="kb-row-desc">{escape(x["description"] or "暂无描述")}</span>')
+                cols[2].html(badge(x['status']))
+                cols[3].html(f'<span class="meta">{x["document_count"]} 个文档 · 更新于 {escape(fmt_time(x["updated_at"]))}</span>')
+                with cols[4].container(horizontal=True,gap='xsmall',key='kb_actions_'+k):
+                    st.button('查看',key='view_'+k,on_click=open_base,args=(k,))
+                    st.button('编辑',key='edit_'+k,on_click=lambda i=k:s.update(edit_base=i,confirm_base=None))
+                    if st.button('删除',key='remove_'+k): s.confirm_base=k
+                if s.get('confirm_base')==k:
+                    if x['document_count']:
+                        st.warning('库中仍有文档，请逐份确认删除后再删除知识库。')
+                    else:
+                        st.warning('删除后无法恢复该库。关联对话将仅可回看，收藏快照保留。')
+                        if st.button('确认删除知识库'): action(lambda:c.remove_base(k))
+                    if st.button('取消删除'): s.confirm_base=None;st.rerun()
 
 def detail(c,k):
     s=st.session_state
