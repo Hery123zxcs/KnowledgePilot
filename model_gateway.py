@@ -87,8 +87,8 @@ def answer(question,hits,state,on_text,reasoning=False,model=None,history=None,*
     except APIError as e:
         status='http_'+str(e.status) if e.status and e.status!=200 else 'invalid_output'
         msg={401:'模型认证失败，请联系管理员。',402:'模型服务余额不足，请联系管理员。',429:'模型服务繁忙，请稍后重试。'}.get(e.status)
-        if '输入内容过长' in str(e):
-            status='input_limit';msg='输入内容过长，请缩短问题。'
+        if '问题过长' in str(e):
+            status='input_limit';msg='问题过长，请缩短问题。'
         elif '超时' in str(e) or '超过120秒' in str(e):
             status='timeout';msg='模型响应超时，请稍后重试。'
         elif e.status is None:
