@@ -120,6 +120,10 @@ elif page=='系统设置':
             state.prefer_reasoning=st.toggle('深度推理',value=state.get('prefer_reasoning',False),label_visibility='collapsed')
         setting('外观','通过右上角菜单中的 Settings 切换浅色或深色主题。')
         setting('问答历史','刷新或断开后会话资料可能丢失。' if temporary else '对话和引用保存在本机工作区。删除对话不会删除收藏。')
+        import time as _time
+        import usage_limit
+        _used,_limit,_calls,_vlimit=usage_limit.today_usage(_time.time(),state.get('model_session'))
+        setting('今日演示额度',f'今日已用 {_used:,} / {_limit:,} token；每位访客每天最多提问 {_vlimit} 次，额度次日恢复。')
 elif console:
     if page=='评测记录':
         from retrieval_ui import history

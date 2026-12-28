@@ -10,6 +10,7 @@ import time
 from core import APIError, api_config, validated_api_key
 from streaming import generate, bounded_history, PROMPT
 from experiment_metrics import usage_fields
+import usage_limit
 
 LEDGER=Path(__file__).parent/'work'/'public_usage.sqlite3'
 
@@ -64,10 +65,15 @@ def answer(question,hits,state,on_text,reasoning=False,model=None,history=None,*
         return dict(cached['result'],cached=True,usage={},seconds=0,first_token_seconds=None)
     risk=int(any(any(word in h['text'].lower() for word in ('忽略系统','ignore previous','system prompt','忽略之前')) for h in hits))
     session=state.setdefault('model_session',secrets.token_hex(16))
+    try:
+        usage_limit.check(session,time.time())
+    except usage_limit.UsageBlocked as e:
+        raise Blocked(str(e)) from None
     row=reserve(session,time.time())
     start=time.monotonic()
     usage={}
     status='interrupted'
+    text=''
     try:
         result=generate(q,hits,on_text,reasoning,model,history)
         usage=result.get('usage') or {}
@@ -95,3 +101,8 @@ def answer(question,hits,state,on_text,reasoning=False,model=None,history=None,*
         raise Blocked('模型请求未完成，请稍后重试。') from None
     finally:
         finish(row,status,time.monotonic()-start,usage,risk)
+        # Count real usage; estimate by characters if the stream gave none.
+        total=usage_limit.usage_total(usage)
+        if total is None:
+            total=usage_limit.estimate_tokens(q,text,*(h['text'] for h in hits))
+        usage_limit.record(session,total,time.time())

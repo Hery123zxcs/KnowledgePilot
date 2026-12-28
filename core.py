@@ -109,6 +109,11 @@ def api_config():
     return base, model
 
 def request_completion(key, payload, progress=None):
+    import usage_limit
+    try:
+        usage_limit.check(None, time.time())
+    except usage_limit.UsageBlocked as e:
+        raise APIError(str(e)) from None
     base, model = api_config()
     payload = dict(payload, model=model, stream=False, max_tokens=1024)
     if progress: progress('配置校验通过，正在发送 HTTPS 请求；连接超时10秒，读取超时45秒。')
@@ -159,6 +164,10 @@ def request_completion(key, payload, progress=None):
         return value
     result = redact(result)
     result['_http_status'] = response.status_code
+    total = usage_limit.usage_total(result.get('usage'))
+    if total is None:
+        total = usage_limit.estimate_tokens(content)
+    usage_limit.record(None, total, time.time())
     return result
 
 def test_connection(progress=None):
