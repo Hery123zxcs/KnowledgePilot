@@ -73,6 +73,10 @@ def create(store):
         k=c.save('默认知识库','示例文档')
         for f in sorted(Path(__file__).with_name('examples').glob('*.md')):
             c.upload(k,f.name,f.read_bytes())
+        # Real public rules as a second seeded base (official text, see file header).
+        x=c.save('小红书规则','小红书官方社区规范（公开原文）')
+        for f in sorted(Path(__file__).with_name('examples_xiaohongshu').glob('*.md')):
+            c.upload(x,f.name,f.read_bytes())
         return c
     except BaseException:
         release(c)
