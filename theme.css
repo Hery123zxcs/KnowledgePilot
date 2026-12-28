@@ -234,3 +234,40 @@
 .stApp .st-key-kp_examples button[kind=secondary]:hover{background:var(--soft)}
 .kp-badge{background:var(--bg)}
 .stApp [data-testid=stChatInput] [data-baseweb=textarea],.stApp [data-testid=stChatInput] textarea{background:transparent}
+
+/* --- 2026-12-28 skills audit: radius hierarchy / targets / focus / motion ---
+   shadcn scale: badge/tag 4px, menu/list row 6px, button/input 8px,
+   card/panel 12px, follow-up chips pill. No uniform radius, no rounded-2xl. */
+.stApp :is(.st-key-kp_composer,.st-key-kp_examples button[kind=secondary],
+  [class*="st-key-kp_answer_"],[class*="st-key-kb_card_"],.st-key-kp_upload_panel,
+  .st-key-doc_rows,.st-key-kp_detail_head,[class*="st-key-kp_history_rows"],
+  .st-key-settings_panel,.records,.quote,.notice){border-radius:12px}
+.kp-source-card{border-radius:12px}
+.stApp [data-testid=stExpander]{border-radius:12px;overflow:hidden}
+.stApp [class*="st-key-card_"]{border-radius:12px}
+.stApp button{border-radius:8px;min-height:44px}
+.stApp :is([data-testid=stTextInput],[data-testid=stSelectbox],[data-testid=stMultiSelect],
+  [data-testid=stNumberInput]) :is([data-baseweb=input],[data-baseweb=select]>div){border-radius:8px;min-height:44px}
+.stApp [data-testid=stTextArea] [data-baseweb=textarea]{border-radius:8px}
+.stApp [data-testid=stChatInput]{border-radius:12px}
+.stApp .st-key-workspace_nav button{border-radius:6px}
+.stApp :is(.st-key-kp_nav,.st-key-kp_product) label[data-testid=stRadioOption]{border-radius:6px;min-height:44px}
+.stApp .st-key-recent_threads button,.stApp .st-key-recent_head button{min-height:44px;border-radius:6px}
+.stApp .st-key-kp_results button[kind=secondary]{min-height:44px}
+.stApp [data-testid=stExpander] summary{min-height:44px;display:flex;align-items:center}
+.stApp .st-key-kp_followups button{min-height:44px}
+.kp-badge{border-radius:4px;padding:4px 8px}
+.kp-chip{border-radius:4px;padding:6px 10px;min-height:32px}
+.stApp [data-testid=stMultiSelect] [data-tag]{border-radius:4px}
+.stApp :is(button,input,textarea,select,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--accent)!important;outline-offset:2px}
+.stApp label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.stApp button:disabled{cursor:not-allowed}
+.stApp :is(button,[data-testid=stExpander] summary){transition:background-color 160ms cubic-bezier(.23,1,.32,1),border-color 160ms cubic-bezier(.23,1,.32,1),color 160ms cubic-bezier(.23,1,.32,1)}
+.stApp :is(.st-key-kp_examples button[kind=secondary],[class*="st-key-kb_card_"]){
+  transition:border-color 160ms cubic-bezier(.23,1,.32,1),background-color 160ms cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){
+  .stApp *, .stApp *::before, .stApp *::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

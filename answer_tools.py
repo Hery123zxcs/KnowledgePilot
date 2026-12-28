@@ -89,15 +89,17 @@ export default function({parentElement,data:d}) {
 }
 """,css="""
 #tools {color:inherit;overflow-wrap:anywhere;font:inherit}
-#tools button {font:inherit;font-size:15px;color:inherit;background:transparent;cursor:pointer;min-width:40px;min-height:40px;border:0;border-radius:8px}
+#tools button {font:inherit;font-size:15px;color:inherit;background:transparent;cursor:pointer;min-width:44px;min-height:44px;border:0;border-radius:8px;transition:background-color 160ms cubic-bezier(.23,1,.32,1)}
 #tools button:hover,#tools button[aria-pressed=true]{background:color-mix(in srgb,currentColor 14%,transparent)}
 #tools button[aria-pressed=true]{outline:1px solid currentColor}
+#tools button:focus-visible,#tools summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #tools small{opacity:.82}
 #tools p{white-space:pre-wrap;line-height:1.7}
 #tools article{padding:16px 0;border-bottom:1px solid #8886}
-#tools article.empty{background:#fff;border:1px solid #D8DCE2;border-radius:8px;padding:32px;text-align:center}
+#tools article.empty{background:transparent;border:1px solid #8886;border-radius:12px;padding:32px;text-align:center}
 #tools button{padding:0 12px}
-#tools summary{cursor:pointer;margin:12px 0}
+#tools summary{cursor:pointer;margin:12px 0;min-height:44px;display:flex;align-items:center}
+@media (prefers-reduced-motion:reduce){#tools button{transition-duration:.01ms}}
 """)
 
 def space():
