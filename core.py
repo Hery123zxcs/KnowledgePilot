@@ -7,9 +7,19 @@ import requests
 from dotenv import load_dotenv
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
+from retrieval_terms import expand_query
 
 load_dotenv()
 BASE = Path(__file__).resolve().parent
+# 200 chars keeps chunks near the embedding model's 128-token window
+# (500-char chunks were mostly truncated away); overlap 40 = 20%.
+# knowledge.py / workspace_ui.py mirror these defaults as literals
+# because they must not import this module's heavy dependencies.
+DEFAULT_CHUNK_SIZE, DEFAULT_CHUNK_OVERLAP = 200, 40
+# Real-rules evaluation (2026-12-28): BM25 beat hybrid/vector on both
+# rule bases; the weak vector branch drags RRF fusion down even at
+# 2:1 weighting, so BM25 is the default. Hybrid/vector stay selectable.
+DEFAULT_MODE = 'bm25'
 
 def tokens(s):
     return re.findall(r'[\u4e00-\u9fff]|[a-z0-9]+', s.lower())
@@ -27,7 +37,7 @@ class Store:
         if existing and existing[0]['model'] != model:
             raise ValueError('Embedding 模型已变化，请使用新索引目录或恢复原模型')
 
-    def ingest(self, name, raw, size=500, overlap=80, *, on_index=None, force=False):
+    def ingest(self, name, raw, size=DEFAULT_CHUNK_SIZE, overlap=DEFAULT_CHUNK_OVERLAP, *, on_index=None, force=False):
         if not 0 <= overlap < size: raise ValueError('Overlap 必须小于 Chunk Size')
         suffix = Path(name).suffix.lower()
         if suffix not in {'.pdf','.txt','.md'}: raise ValueError('文件类型不支持')
@@ -50,7 +60,7 @@ class Store:
             for offset in range(0,len(text),size-overlap):
                 chunk = text[offset:offset+size]
                 if not chunk.strip(): continue
-                if force and len(texts)>=(100 if self.volatile else 5000): raise ValueError('片段过多')
+                if force and len(texts)>=(250 if self.volatile else 5000): raise ValueError('片段过多')
                 texts.append(chunk)
                 ids.append(f'{digest}:{size}:{overlap}:{page}:{offset}')
                 metas.append(dict(hash=digest,name=Path(name).name,page=page,start=offset,size=size,overlap=overlap,model=self.model_name))
@@ -63,13 +73,15 @@ class Store:
         if stale: self.c.delete(ids=stale)
         return len(ids)
 
-    def search(self, question, k=5, mode='hybrid', hashes=None):
+    def search(self, question, k=5, mode=DEFAULT_MODE, hashes=None):
         where = {'hash': {'$in': hashes}} if hashes else None
         data = self.c.get(where=where) if where else self.c.get()
         if not data['ids']: return []
         n = len(data['ids']); scores = {}; ranks = {}
         if mode in ('bm25','hybrid'):
-            b = BM25Okapi([tokens(t) for t in data['documents']]).get_scores(tokens(question))
+            # Synonym expansion bridges colloquial questions and formal
+            # rule wording for exact-match BM25; vector keeps the original.
+            b = BM25Okapi([tokens(t) for t in data['documents']]).get_scores(tokens(expand_query(question)))
             order = sorted(range(n),key=lambda i:float(b[i]),reverse=True)
             ranks['bm25'] = [(data['ids'][i],float(b[i])) for i in order if b[i]>0][:max(k,20)]
         if mode in ('vector','hybrid'):

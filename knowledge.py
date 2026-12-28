@@ -82,7 +82,7 @@ class Catalog:
             raise ValueError('文件路径不匹配。')
         return p
 
-    def upload(self,k,name,raw,notify=lambda s:None,size=500,overlap=80):
+    def upload(self,k,name,raw,notify=lambda s:None,size=200,overlap=40):  # mirrors core.DEFAULT_CHUNK_*
         with LOCK:
             self.writable(k)
             ext=Path(name).suffix.lower()
@@ -127,7 +127,7 @@ class Catalog:
         if hashlib.sha256(raw).hexdigest()!=row['file_hash']: raise ValueError('文件校验失败。')
         return raw
 
-    def process(self,k,d,notify=lambda s:None,size=500,overlap=80):
+    def process(self,k,d,notify=lambda s:None,size=200,overlap=40):  # mirrors core.DEFAULT_CHUNK_*
         with LOCK:
             self.writable(k)
             row=self.doc(k,d)
@@ -192,7 +192,7 @@ class Scoped:
     def ready(self):
         return {d['file_hash']:d for d in self.catalog.docs(self.k) if d['index_status']=='ready'}
 
-    def search(self,question,k=5,mode='hybrid',hashes=None):
+    def search(self,question,k=5,mode='bm25',hashes=None):  # mirrors core.DEFAULT_MODE
         with LOCK:
             docs=self.ready()
             allowed=[h for h in docs if not hashes or h in hashes]

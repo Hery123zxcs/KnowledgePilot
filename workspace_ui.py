@@ -115,14 +115,14 @@ def detail(c,k):
         st.html(badge(base['status'])+f' <span class="meta">{len(docs)} 份文档 · 创建于 {escape(fmt_time(base["created_at"]))} · 更新于 {escape(fmt_time(base["updated_at"]))}</span>')
     with st.container(key='kp_upload_panel'):
         st.subheader('上传文档')
-        if s.get('temporary'): st.caption('临时空间最多 16 份、共 12 MiB，单份最多 200 页、100 个片段。请勿上传敏感资料。')
+        if s.get('temporary'): st.caption('临时空间最多 16 份、共 12 MiB，单份最多 200 页、250 个片段。请勿上传敏感资料。')
         upload_version=s.get('upload_version',0)
         files=st.file_uploader('PDF、UTF-8 TXT、Markdown · 每份最多 10 MiB',type=['pdf','md','txt'],accept_multiple_files=True,key=f'files_{k}_{upload_version}')
-        size,overlap=500,80
+        size,overlap=200,40  # mirrors core.DEFAULT_CHUNK_*
         if s.kp_debug:
             with st.expander('高级设置'):
-                size=st.number_input('Chunk Size（字符）',100,4000,500)
-                overlap=st.number_input('Chunk Overlap（字符）',0,int(size)-1,80)
+                size=st.number_input('Chunk Size（字符）',100,4000,200)
+                overlap=st.number_input('Chunk Overlap（字符）',0,int(size)-1,40)
         if st.button('上传并建立索引',disabled=not files,type='primary'):
             errors=[]
             for f in files:

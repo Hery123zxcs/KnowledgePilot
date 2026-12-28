@@ -46,6 +46,12 @@ if temporary and not st.session_state.get('kp_rule_seeds_checked'):
     if _ensure is not None:
         try: _ensure(db)
         except Exception: pass
+if temporary and not st.session_state.get('kp_seed_reindex_200_checked'):
+    st.session_state['kp_seed_reindex_200_checked']=True
+    _reindex=getattr(visitor_workspace,'reindex_rule_seeds',None)
+    if _reindex is not None:
+        try: _reindex(db)
+        except Exception: pass
 developer=not temporary and os.getenv('KP_DEVELOPER','').lower()=='true'
 console=developer and st.sidebar.toggle('Developer Console',value=True,key='kp_console')
 products=['知识问答','知识库','问答历史','我的收藏','系统设置']
@@ -81,17 +87,17 @@ if state.get('workspace_id',workspace_id)!=workspace_id:
     st.rerun()
 state.workspace_id=workspace_id
 state.temporary=temporary
-mode,k='hybrid',5
+mode,k='bm25',5  # core.DEFAULT_MODE; hybrid/vector stay selectable in dev settings
 debug=False
 if developer:
     debug=state.get('dev_debug',False)
     if console:
         with st.sidebar.expander('高级检索设置',expanded=page=='检索调试'):
-            options=['hybrid','vector','bm25']
-            state.dev_mode=st.selectbox('检索策略',options,index=options.index(state.get('dev_mode','hybrid')))
+            options=['bm25','hybrid','vector']
+            state.dev_mode=st.selectbox('检索策略',options,index=options.index(state.get('dev_mode','bm25')))
             if page!='检索调试':
                 state.dev_k=st.slider('Top-K（片段数量）',1,20,state.get('dev_k',5))
-    mode,k=state.get('dev_mode','hybrid'),state.get('dev_k',5)
+    mode,k=state.get('dev_mode','bm25'),state.get('dev_k',5)
 state.kp_debug=debug
 layout='reading' if page in ('知识问答','问答历史','系统设置') else 'management'
 subtitles={'知识库':'管理知识库、文档与索引状态。','问答历史':'查看、搜索和管理历史对话。','我的收藏':'收藏的重要回答会显示在这里。','系统设置':'调整模型与回答偏好，设置会自动保存。'}
@@ -170,5 +176,5 @@ elif console:
     elif page=='系统调试配置':
         state.dev_debug=st.toggle('开发调试模式',value=debug)
         st.caption('开启后，私有问答可查看检索诊断与导出实验记录，文档管理可配置高级索引参数。')
-        st.caption('默认切分 500 字符 · 重叠 80 字符')
-        st.caption('默认 Hybrid · Top-K 5')
+        st.caption('默认切分 200 字符 · 重叠 40 字符')
+        st.caption('默认 BM25 · Top-K 5')

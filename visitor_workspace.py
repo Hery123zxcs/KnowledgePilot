@@ -129,10 +129,47 @@ def cleanup_example_seed(c):
                 c.remove_base(b['id']); removed=True
         return removed
 
+def reindex_rule_seeds(c):
+    """Re-chunk seeded rules docs indexed with the old 500/80 defaults.
+
+    Only untouched seed documents are reprocessed: the base must still
+    carry the seed name+description and the document name+hash must match
+    a bundled rules file. User documents (including any added to a seed
+    base) are never touched. Idempotent; returns reprocessed doc count.
+    """
+    import hashlib, json
+    done=0
+    with LOCK:
+        for name,description,dirname in RULE_SEEDS:
+            seeds={f.name:hashlib.sha256(f.read_bytes()).hexdigest()
+                   for f in Path(__file__).with_name(dirname).glob('*.md')}
+            for b in c.bases():
+                if b['name']!=name or b.get('description')!=description:
+                    continue
+                for d in c.docs(b['id']):
+                    if seeds.get(d['file_name'])!=d['file_hash']:
+                        continue
+                    with c.tx() as db:
+                        rows=[r[0] for r in db.execute(
+                            'SELECT metadata FROM chunks WHERE document_id=?',(d['id'],))]
+                    stale=not rows or any(
+                        (json.loads(m).get('size'),json.loads(m).get('overlap'))!=(200,40)
+                        for m in rows)
+                    if not stale:
+                        continue
+                    try:
+                        c.process(b['id'],d['id'])  # current 200/40 defaults
+                        done+=1
+                    except Exception:
+                        pass  # keep the old index rather than break the session
+    return done
+
 def ensure_rule_seeds(c):
     """Drop the example seed, then backfill both real rules bases."""
     cleanup_example_seed(c)
-    return [ensure_xiaohongshu_seed(c),ensure_douyin_seed(c)]
+    added=[ensure_xiaohongshu_seed(c),ensure_douyin_seed(c)]
+    reindex_rule_seeds(c)
+    return added
 
 def create(store):
     if not slots.acquire(blocking=False):
