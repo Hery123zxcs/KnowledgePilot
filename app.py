@@ -48,8 +48,13 @@ if console:
     with st.sidebar.container(key='sidebar_scroll'):
         page=st.sidebar.radio('开发管理',allowed,format_func=label,key=nav)
 else:
-    page=conversation_ui.navigation(db,products,
-        '临时工作区 · 刷新或断开后资料可能丢失，请勿上传敏感信息。' if temporary else None)
+    foot='临时工作区 · 刷新或断开后资料可能丢失，请勿上传敏感信息。' if temporary else None
+    try:
+        page=conversation_ui.navigation(db,products,foot)
+    except TypeError:
+        # Streamlit Cloud hot-reload can briefly pair a new app.py with a
+        # cached older conversation_ui module during deployment.
+        page=conversation_ui.navigation(db,products)
 if page not in allowed or (page in tools and not developer):
     st.error('当前模式不可访问此页面。')
     st.stop()
