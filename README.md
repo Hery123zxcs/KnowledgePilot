@@ -1,8 +1,12 @@
-# KnowledgePilot V1.4
+# KnowledgePilot V3.1 · AI 知识库助手
+
+[统一产品说明](UNIFIED_PRODUCT_REPORT.md) · [启动和备份](KNOWLEDGEPILOT_FEATURE_IMPLEMENTATION_REPORT.md)
+
+默认按浏览器会话分配临时工作区，示例资料按会话复制。刷新或断开可能丢失数据，请勿上传敏感资料。没有账号系统。作品集实验与图表保留历史版本。
 
 [产品架构](portfolio/product.svg) · [技术架构](portfolio/technical.svg) · [业务流程](portfolio/flow.svg) · [评测](portfolio/evaluation.md) · [选型与成本](portfolio/cost.md) · [安全](portfolio/security.md) · [复盘](portfolio/review.md)
 
-私有问答对指代和省略类追问补充上一条用户问题，记录原文、实际检索文本和耗时，无新增模型 Token。该规则不保证能消解复杂指代。公开演示保留实时免费检索，不开放上传和付费生成。
+问答对指代和省略类追问补充上一条用户问题，记录原文、实际检索文本和耗时，无新增模型 Token。该规则不保证能消解复杂指代。
 
 [24 道候选题](portfolio/candidates.json) 覆盖八类场景，均为 AI 生成、待人工审核。历史 252 次检索与新候选集分开统计。[脱敏逐题结果](public_data/retrieval_results.json) 可用于复核策略与参数组合。前后版本没有同条件提升数据。
 
@@ -12,9 +16,7 @@
 
 ## 产品体验
 
-四个模块：知识问答、文档管理、检索调试、评测实验。支持文档来源追溯、Vector/BM25/Hybrid对照、参数筛选和真实调用指标导出。
-
-公开 Demo 首次访问自动索引虚构资料，支持免费实时检索与单独标注的历史模型回答回放。禁止访客上传、删除和付费生成。
+工作区包含知识问答、知识库、问答历史、我的收藏和系统设置。文档在库内管理。研发工具由 KP_DEVELOPER 独立控制。
 
 同一 deepseek-flash 的 [六次真实调用](portfolio/paired.json) 中，普通与推理模式平均生成耗时分别为 0.752 秒和 0.911 秒。每模式仅三题，不能外推。价格未核实，保留 Token 和成本公式。
 
@@ -32,8 +34,7 @@ flowchart LR
   B --> E[BM25]
   D --> F[Vector / BM25 / RRF Hybrid]
   E --> F
-  F --> G[公开模式：原文检索展示]
-  F --> H[私有模式：DeepSeek流式回答与引用校验]
+  F --> G[库范围与预算检查] --> H[DeepSeek 流式回答与引用校验]
 ```
 
 ## 真实检索实验
@@ -46,7 +47,7 @@ flowchart LR
 
 ## 部署与本地运行
 
-建议Python 3.11，Streamlit入口app.py。云端会下载Embedding模型，首次启动可能较慢。公开索引存储于work/public_demo_index，云端重启丢失后可重建。请不要在公开实例配置KNOWLEDGEPILOT_PRIVATE_MODE=true。
+建议 Python 3.11，从项目目录运行。默认使用临时目录。本机原有资料请按照[启动指南](KNOWLEDGEPILOT_FEATURE_IMPLEMENTATION_REPORT.md)显式开启本地持久化。
 
 ```powershell
 python -m venv .venv
@@ -54,12 +55,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8502
 ```
 
-仅在可信单用户本地环境使用完整上传及模型功能：设置KNOWLEDGEPILOT_PRIVATE_MODE=true，并通过环境变量配置DEEPSEEK_API_KEY、DEEPSEEK_MODEL。不要提交.env或Streamlit secrets。私有模式没有多租户鉴权与全局付费配额，不适合公开开放。
+服务端配置 DEEPSEEK_API_KEY、DEEPSEEK_MODEL 和 KP_DAILY_CALLS。请勿提交 .env 或密钥，本地持久化入口不得对外开放。
 
 ## 复现与局限
 
 evaluate.py运行252次本地检索，使用独立子进程释放Windows索引句柄。不要未经预算运行--llm。公开结果不自动触发任何付费评测。
 
-基础测试：python -m unittest test_evaluate test_public；原私有界面测试需设置KNOWLEDGEPILOT_PRIVATE_MODE=true。
+回归测试使用 python -m unittest discover。
 
 扫描PDF需先OCR；引用编号校验不等于语义引用准确性；提示词防御不能保证完全抵抗注入；检索阈值未校准。Git历史扫描覆盖常见密钥格式，不是绝对无泄漏证明。云端四页交互与当前截图验收状态见RELEASE_CHECK.md。

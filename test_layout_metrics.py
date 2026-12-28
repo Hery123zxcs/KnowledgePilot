@@ -4,6 +4,7 @@ from unittest.mock import patch,MagicMock
 from evaluation_ui import normalize,aggregate
 from experiment_metrics import usage_fields,estimate_cost,redact
 
+@patch('visitor_workspace.is_temporary',new=lambda:False)
 class LayoutMetrics(unittest.TestCase):
     def test_real_results(self):
         rows=json.loads(Path('evaluation_results.json').read_text(encoding='utf-8'))
@@ -26,11 +27,16 @@ class LayoutMetrics(unittest.TestCase):
         with patch.dict('os.environ',{'DEEPSEEK_API_KEY':'test-secret'}):
             self.assertNotIn('test-secret',json.dumps(redact({'question':'test-secret'})))
     def test_four_pages(self):
+        import streamlit as st
+        st.cache_resource.clear()
+        self.addCleanup(st.cache_resource.clear)
         from streamlit.testing.v1 import AppTest
         store=MagicMock(); store.c.get.return_value={'metadatas':[]}
-        with patch('core.Store',return_value=store):
+        with patch.dict('os.environ',{'KNOWLEDGEPILOT_PRIVATE_MODE':'false','KP_DEVELOPER':'true'}),patch('core.Store',return_value=store),patch('knowledge.Catalog') as fixture:
+            fixture.return_value.bases.return_value=[dict(id='a',name='测试库',status='ready')]
+            fixture.return_value.scope.return_value.catalog.base.return_value={'name':'测试库'}
             app=AppTest.from_file('app.py').run(timeout=30)
-            for page in ['知识问答','文档管理','检索调试','评测实验']:
+            for page in ['检索调试','失败案例','评测记录','评测实验']:
                 app.sidebar.radio[0].set_value(page).run()
                 self.assertEqual(len(app.exception),0,page)
             self.assertEqual(len(app.dataframe),1)

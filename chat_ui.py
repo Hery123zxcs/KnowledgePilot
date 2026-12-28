@@ -2,54 +2,109 @@ import os
 import time
 import streamlit as st
 from core import APIError
-from streaming import generate, retrieval_question
+from streaming import retrieval_question
+from model_gateway import answer, Blocked
 from experiment_metrics import record, redact
 import json
+from conversation_ui import sources
+import conversations as cv
+from conversation_ui import choose
 
 def render_message(message, debug):
     with st.chat_message(message['role']):
-        if message['role']=='assistant' and not message.get('failed'):
-            st.caption('模型生成 · 已保存的对话内容，请展开下方引用核对')
-        st.markdown(message['content'])
-        for number in message.get('citations',[]):
-            h=message['hits'][number-1]; m=h['metadata']
-            with st.expander(f"[{number}] {m['name']} · {('第'+str(m['page'])+'页') if m['page'] else '文本'}"):
-                st.text(h['text'])
+        st.text(message['content'])
+        sources(message)
+        if message.get('answer_id'):
+            from answer_tools import actions
+            actions(message)
         if debug and message.get('metrics'):
             with st.expander('开发诊断'):
                 st.json(message['metrics'])
                 for h in message.get('hits',[]):
-                    st.caption(f"{h['metadata']['name']} · {h['score']:.4f}")
+                    if not h: continue
+                    st.text(h['metadata']['name'])
                     st.text(h['text'])
 
-def chat(db, mode, k, debug):
+def chat(c, mode, k, debug):
     if 'experiments' not in st.session_state: st.session_state.experiments=[]
     if debug:
         st.sidebar.caption('费用仅在 pricing.json 有已核实且未过期的模型价格时估算；缺失Token保持未知。记录保留至会话结束。')
         st.sidebar.download_button('导出问答实验记录',json.dumps(redact(st.session_state.experiments),ensure_ascii=False,indent=2),file_name='knowledgepilot_qa_experiments.json',mime='application/json',disabled=not st.session_state.experiments)
-    if 'messages' not in st.session_state: st.session_state.messages=[]
-    if 'pending' not in st.session_state: st.session_state.pending=None
-    if st.sidebar.button('新建对话',icon=':material/add:',disabled=st.session_state.pending is not None):
-        st.session_state.messages=[]
+    s=st.session_state
+    cid=s.get('cid')
+    task=s.pop('pending',None)
+    messages=[]
+    q=None
+    if not cid:
+        bases={b['id']:b for b in c.bases()}
+        if not bases:
+            st.info('暂无知识库，请先创建。')
+            st.button('创建知识库',on_click=lambda:s.update(kp_product='知识库',edit_base='new',detail=None))
+            return
+        with st.container(key='chat_start'):
+            a,b=st.columns(2)
+            base=a.selectbox('知识库',list(bases),format_func=lambda x:bases[x]['name'])
+            docs={d['id']:d for d in c.docs(base) if d['index_status']=='ready'}
+            if not docs:
+                st.info('暂无已完成索引的文档。')
+                st.button('查看知识库',on_click=lambda:s.update(kp_product='知识库',detail=base))
+                return
+            def display(i):
+                name=docs[i]['file_name']
+                return name+(' · '+i[:6] if sum(d['file_name']==name for d in docs.values())>1 else '')
+            ids=b.multiselect('文档范围',list(docs),format_func=display,placeholder='全部文档',key='scope_'+base)
+            q=st.chat_input('向知识库提问，或继续追问…',max_chars=1200)
+            with st.container(key='kp_examples'):
+                for choice in ('这份文档的主要结论是什么？','哪些条款存在冲突？','有哪些办理时限？'):
+                    if st.button(choice): q=choice
+    else:
+        try:
+            thread=cv.get(c,cid)
+            messages=cv.messages(c,cid)
+        except ValueError as exc:
+            st.warning(str(exc))
+            st.button('新建对话',on_click=choose)
+            return
+        base=thread['knowledge_base_id']
+        name=c.base(base)['name'] if base else thread['base_name']
+        a,b=st.columns([5,1])
+        a.text(name+' · '+('、'.join(json.loads(thread['names'])) or '全部文档'))
+        if b.button('删除对话'): s.confirm_chat=cid
+        if s.get('confirm_chat')==cid:
+            st.warning('将删除本对话的消息和引用，已收藏的快照不受影响。')
+            if st.button('确认删除对话'):
+                cv.remove(c,cid)
+                choose()
+                st.rerun()
+            if st.button('取消删除'): s.confirm_chat=None;st.rerun()
+        for message in messages: render_message(message,debug)
+        try: cv.scope(c,cid)
+        except ValueError as exc:
+            st.info(str(exc))
+            return
+        q=st.chat_input('向知识库提问，或继续追问…',disabled=bool(task),max_chars=1200)
+        if messages and messages[-1]['failed'] and not task and st.button('重试'):
+            q=messages[-2]['content']
+    if q and not task:
+        if not cid:
+            try: cid=cv.create(c,base,ids,q)
+            except ValueError as exc: st.warning(str(exc));return
+            choose(cid)
+        reasoning=s.get('prefer_reasoning',False)
+        var='DEEPSEEK_REASONING_MODEL' if reasoning else 'DEEPSEEK_MODEL'
+        model=os.getenv(var,'deepseek-flash').strip()
+        if debug: model=s.get('override_'+var,model)
+        s.pending=dict(cid=cid,q=q,mode=mode,k=k,model=model,reasoning=reasoning,
+                       scope=json.loads(cv.get(c,cid)['selected_document_ids']))
         st.rerun()
-    reasoning=st.sidebar.toggle('深度推理',value=False)
-    model=os.getenv('DEEPSEEK_REASONING_MODEL' if reasoning else 'DEEPSEEK_MODEL','deepseek-flash').strip()
-    if debug: model=st.sidebar.text_input('模型名称',model)
-    docs={m['hash']:m['name'] for m in db.c.get()['metadatas']}
-    scope=st.sidebar.multiselect('文档范围（留空为全部）',list(docs),format_func=lambda h:docs[h]+' · '+h[:6])
-    for message in st.session_state.messages: render_message(message,debug)
-    if not st.session_state.messages:
-        st.subheader('可以这样提问')
-        st.write('这份文档的主要结论是什么？　·　哪些条款存在冲突？　·　有哪些办理时限？')
-    q=st.chat_input('向知识库提问，或继续追问…',disabled=st.session_state.pending is not None,max_chars=4000)
-    if q and st.session_state.pending is None:
-        st.session_state.pending={'q':q,'mode':mode,'k':k,'model':model,'reasoning':reasoning,'scope':scope}
-        st.rerun()
-    if st.session_state.pending:
-        task=st.session_state.pending
-        q=task['q']; history=[m for m in st.session_state.messages if not m.get('failed')]
-        st.session_state.messages.append({'role':'user','content':q})
-        render_message(st.session_state.messages[-1],debug)
+    if task and cid==task['cid']:
+        q=task['q']
+        history=[]
+        for question,reply in zip(messages[::2],messages[1::2]):
+            if reply['failed'] or any(h and h.get('unavailable') for h in reply.get('hits',[])):
+                continue
+            history.extend((question,reply))
+        render_message(dict(role='user',content=q),debug)
         with st.chat_message('assistant'):
             state=st.empty(); preview=st.empty()
             started=time.perf_counter(); retrieval_seconds=None; generation_start=None
@@ -58,22 +113,24 @@ def chat(db, mode, k, debug):
                 started=time.perf_counter()
                 query=retrieval_question(q,history)
                 rewrite_seconds=time.perf_counter()-started
-                hits=db.search(query,task['k'],task['mode'],task['scope'])
+                hits=cv.search(c,cid,query,task['k'],task['mode'])
                 retrieval_seconds=time.perf_counter()-started
+                if not hits: raise APIError('知识库中没有足够证据。')
                 state.caption('正在生成…（流式预览，完成后校验引用）')
                 generation_start=time.perf_counter()
-                result=generate(q,hits,lambda s:preview.markdown(s+' ▌'),task['reasoning'],task['model'],history)
+                result=answer(q,hits,st.session_state,lambda s:preview.text(s+' ▌'),task['reasoning'],task['model'],history,base_id=base)
                 metrics=record(task,result,retrieval_seconds,time.perf_counter()-started)
                 metrics.update(original_query=redact(q),retrieval_query=redact(query),rewrite_seconds=rewrite_seconds,rewrite_tokens=0)
                 st.session_state.experiments.append(metrics)
-                st.session_state.messages.append(dict(role='assistant',content=result['text'],hits=hits,citations=result['citations'],metrics=metrics))
+                reply=dict(content=result['text'],hits=hits,citations=result['citations'],metrics=metrics)
                 state.empty(); preview.empty()
             except Exception as exc:
                 preview.empty(); state.empty()
-                message=str(exc) if isinstance(exc,APIError) else '请求失败，请检查配置或网络后重试。'
+                message=str(exc) if isinstance(exc,(APIError,Blocked)) else '请求失败，请检查配置或网络后重试。'
                 metrics=record(task,{'seconds':time.perf_counter()-generation_start if generation_start else None},retrieval_seconds,time.perf_counter()-started,'failed')
                 st.session_state.experiments.append(metrics)
-                st.session_state.messages.append({'role':'assistant','content':message,'failed':True,'metrics':metrics})
-            finally:
-                st.session_state.pending=None
+                reply=dict(content=message,failed=True,metrics=metrics)
+        try: cv.save(c,cid,q,reply)
+        except ValueError as exc:
+            st.error(str(exc));return
         st.rerun()

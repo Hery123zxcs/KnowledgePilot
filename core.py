@@ -15,8 +15,10 @@ def tokens(s):
     return re.findall(r'[\u4e00-\u9fff]|[a-z0-9]+', s.lower())
 
 class Store:
-    def __init__(self, path=None):
-        self.client = chromadb.PersistentClient(path=str(path or BASE/'data'), settings=Settings(anonymized_telemetry=False))
+    def __init__(self, path=None, *, volatile=False):
+        self.volatile=volatile
+        config=Settings(anonymized_telemetry=False)
+        self.client = chromadb.EphemeralClient(settings=config) if volatile else chromadb.PersistentClient(path=str(path or BASE/'data'), settings=config)
         model = os.getenv('EMBEDDING_MODEL', 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')
         self.model = SentenceTransformer(model)
         self.c = self.client.get_or_create_collection('documents', metadata={'hnsw:space':'cosine'})
@@ -25,26 +27,35 @@ class Store:
         if existing and existing[0]['model'] != model:
             raise ValueError('Embedding 模型已变化，请使用新索引目录或恢复原模型')
 
-    def ingest(self, name, raw, size=500, overlap=80):
+    def ingest(self, name, raw, size=500, overlap=80, *, on_index=None, force=False):
         if not 0 <= overlap < size: raise ValueError('Overlap 必须小于 Chunk Size')
         suffix = Path(name).suffix.lower()
         if suffix not in {'.pdf','.txt','.md'}: raise ValueError('文件类型不支持')
         digest = hashlib.sha256(raw).hexdigest()
         old = self.c.get(where={'hash':digest})
-        if old['ids'] and all(m['size']==size and m['overlap']==overlap for m in old['metadatas']): return 0
+        if not force and old['ids'] and all(m['size']==size and m['overlap']==overlap for m in old['metadatas']): return 0
         if suffix == '.pdf':
             with pymupdf.open(stream=raw, filetype='pdf') as doc:
-                pages = [(i+1,p.get_text()) for i,p in enumerate(doc)]
+                pages = []
+                length=0
+                for i,p in enumerate(doc):
+                    text=p.get_text()
+                    length+=len(text)
+                    if force and (i>=(200 if self.volatile else 2000) or length>2000000): raise ValueError('文档过长')
+                    pages.append((i+1,text))
         else: pages = [(0,raw.decode('utf-8-sig'))]
+        if force and sum(len(t) for _,t in pages)>2000000: raise ValueError('文本过长')
         texts, metas, ids = [], [], []
         for page,text in pages:
             for offset in range(0,len(text),size-overlap):
                 chunk = text[offset:offset+size]
                 if not chunk.strip(): continue
+                if force and len(texts)>=(100 if self.volatile else 5000): raise ValueError('片段过多')
                 texts.append(chunk)
                 ids.append(f'{digest}:{size}:{overlap}:{page}:{offset}')
                 metas.append(dict(hash=digest,name=Path(name).name,page=page,start=offset,size=size,overlap=overlap,model=self.model_name))
         if not texts: raise ValueError('未提取到文本；扫描 PDF 需要先进行 OCR')
+        if on_index: on_index()
         vectors = self.model.encode(texts,normalize_embeddings=True).tolist()
         for i in range(0,len(ids),128):
             self.c.upsert(ids=ids[i:i+128],documents=texts[i:i+128],metadatas=metas[i:i+128],embeddings=vectors[i:i+128])
