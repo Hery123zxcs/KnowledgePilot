@@ -81,19 +81,19 @@ def navigation(c,products,foot_note=None):
     # naturally inside it instead of living in their own small scroll box.
     with st.sidebar.container(key='sidebar_scroll'):
         with st.container(key='workspace_nav'):
-            link(products[0])
+            # Primary nav as one group; recent conversations are their own
+            # group below a hairline (mockup approved 2026-12-28).
+            for name in products[:-1]: link(name)
+            st.html('<div class="kp-nav-divider"></div>')
             head,add=st.columns([4,1],vertical_alignment='center')
             head.caption('最近对话')
             add.button('＋',help='新建对话',on_click=choose,width='stretch')
             with st.container(key='recent_threads'):
-                threads=cv.recent(c)
-                if not threads: st.caption('暂无对话，提问后会显示在这里。')
-                for t in threads:
-                    title=t['title']
-                    short=re.sub(r'([\\`*_{}\[\]()#+!|<>])',r'\\\1',title[:14])
-                    st.button(short+('…' if len(title)>14 else ''),key='recent_'+t['id'],width='stretch',
+                # No empty-state sentence: with no threads the area stays blank.
+                for t in cv.recent(c):
+                    title=re.sub(r'([\\`*_{}\[\]()#+!|<>])',r'\\\1',t['title'])
+                    st.button(title,key='recent_'+t['id'],width='stretch',
                               type='primary' if page==products[0] and t['id']==s.get('cid') else 'secondary',on_click=choose,args=(t['id'],))
-            for name in products[1:-1]: link(name)
     # Settings + workspace note stay pinned to the sidebar bottom.
     with st.sidebar.container(key='sidebar_foot'):
         link(products[-1])

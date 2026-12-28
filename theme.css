@@ -402,3 +402,41 @@
 /* reclaim Streamlit's 96px reserve below user content without its testid:
    this ancestry depth is exactly the user-content box */
 .stApp [data-testid=stSidebar] div:has(>div>div>div>.st-key-sidebar_foot){padding-bottom:16px}
+
+/* --- 2026-12-28 sidebar mockup (blair approved) ---
+   Primary nav one group, hairline, recent conversations own group.
+   One left grid: 12px row padding, 20px icon column, 10px gap; recent
+   label/titles share the nav rows' width and indent. Rows are 44px so
+   the visual height is the hit target. */
+.stApp .st-key-sidebar_scroll .st-key-workspace_nav{gap:2px}
+.stApp .st-key-workspace_nav button,.stApp .st-key-sidebar_foot button{
+  min-height:44px;padding:0 12px;border-radius:6px}
+.stApp .st-key-workspace_nav button>div,.stApp .st-key-sidebar_foot button>div{
+  display:flex;align-items:center;gap:10px;width:100%}
+.stApp .st-key-workspace_nav button [data-testid=stIconMaterial],
+.stApp .st-key-sidebar_foot button [data-testid=stIconMaterial]{
+  flex:0 0 20px;width:20px;font-size:20px;text-align:center}
+.stApp .st-key-workspace_nav button p,.stApp .st-key-sidebar_foot button p{
+  font-size:15px;line-height:1.4;margin:0}
+.kp-nav-divider{border-top:1px solid var(--line);margin:14px 0 6px}
+.stApp .st-key-workspace_nav [data-testid=stCaptionContainer]{
+  min-height:44px;padding-left:12px}
+.stApp .st-key-workspace_nav [data-testid=stCaptionContainer] p{
+  font-size:13px;color:var(--sub);line-height:1.4}
+.stApp .st-key-sidebar_scroll .st-key-recent_threads{padding-left:0;gap:2px}
+.stApp .st-key-recent_threads button{min-height:44px;padding:0 12px}
+.stApp .st-key-recent_threads button p{
+  font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stApp .st-key-recent_threads button[kind=primary] p{color:var(--accent)}
+/* the + is a quiet 44x44 icon button, baseline-aligned with the label */
+.stApp .st-key-workspace_nav [data-testid=stHorizontalBlock] button{
+  justify-content:center;padding:0;color:var(--sub)}
+.stApp .st-key-workspace_nav [data-testid=stHorizontalBlock] button>div{
+  justify-content:center;width:auto}
+.stApp .st-key-workspace_nav [data-testid=stHorizontalBlock] button p{font-size:18px}
+@media(hover:hover) and (pointer:fine){
+  .stApp .st-key-recent_threads button:hover{background:var(--soft)}
+}
+/* foot shares the scroll area's 2px scrollbar reserve so its rows end
+   on the same right edge as the nav rows */
+.stApp .st-key-sidebar_foot{margin-right:2px}
