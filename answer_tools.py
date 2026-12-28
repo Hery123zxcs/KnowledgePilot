@@ -108,13 +108,13 @@ def actions(turn):
     q=turn['q']
     ident=turn.get('answer_id') or hashlib.sha256((q+text).encode()).hexdigest()
     refs=list(turn.get('refs',[]))
-    for i in turn.get('citations',[]):
+    for i in dict.fromkeys(turn.get('citations',[])):
         h=turn['hits'][i-1]
         m=h['metadata']
         page=f" · 第 {m['page']} 页" if m.get('page') else ''
         refs.append([f"[{i}] {m['name']}"+page,h['text']])
     widget(data=dict(space=space(),conversation_id=turn.get('conversation_id'),message_id=ident,
-                doc_ids=[turn['hits'][i-1]['metadata']['document_id'] for i in turn.get('citations',[])],id=ident,q=q,text=text,refs=refs,knowledge_base_id=turn.get('knowledge_base_id'),base=turn.get('base','示例知识库')),key='actions_'+ident)
+                doc_ids=[turn['hits'][i-1]['metadata']['document_id'] for i in dict.fromkeys(turn.get('citations',[]))],id=ident,q=q,text=text,refs=refs,knowledge_base_id=turn.get('knowledge_base_id'),base=turn.get('base','示例知识库')),key='actions_'+ident)
 
 def favorites(c):
     st.caption('收藏和反馈仅在此临时工作区可见。' if st.session_state.temporary else '仅保存在本浏览器，清除网站数据会移除收藏及反馈。')

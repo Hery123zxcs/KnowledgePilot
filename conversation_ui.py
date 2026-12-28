@@ -32,8 +32,12 @@ def show_turn(turn,show_question=True):
     actions(turn)
 
 def cited_hits(turn):
-    out=[]
+    # A source cited several times in the answer is still one source:
+    # dedupe by number (also covers duplicates already saved in the DB).
+    out=[];seen=set()
     for number in turn.get('citations',[]):
+        if number in seen: continue
+        seen.add(number)
         if 1<=number<=len(turn.get('hits',[])) and turn['hits'][number-1]:
             out.append((number,turn['hits'][number-1]))
     return out

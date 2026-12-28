@@ -125,7 +125,15 @@
 /* --- 2026-12-28 redesign: evidence-centered user pages --- */
 .stApp{background:var(--bg)}
 .stApp [data-testid=stHeader]{background:transparent}
-.stApp [data-testid=stToolbar],[data-testid=stDecoration],[data-testid=stStatusWidget]{display:none!important}
+/* Hide platform chrome but NOT the whole toolbar: stExpandSidebarButton lives
+   inside stToolbar, hiding it traps users with a collapsed sidebar. */
+.stApp [data-testid=stToolbarActions],[data-testid=stDecoration],[data-testid=stStatusWidget],
+.stApp [data-testid=stToolbar] [data-testid=stAppDeployButton]{display:none!important}
+.stApp [data-testid=stExpandSidebarButton]{display:inline-flex!important;visibility:visible!important;opacity:1!important;
+  width:44px;height:44px;align-items:center;justify-content:center;border-radius:8px;
+  background:var(--side);color:var(--ink);border:1px solid var(--line)}
+.stApp [data-testid=stExpandSidebarButton]:hover{background:var(--soft);color:var(--accent)}
+.stApp [data-testid=collapsedControl]{display:flex!important;visibility:visible!important;opacity:1!important;color:var(--ink)}
 .stApp .block-container{padding-top:40px}
 .kp_title{display:flex;flex-direction:column;gap:4px;margin-bottom:20px}
 .kp_title span{color:var(--sub);font-size:14px}

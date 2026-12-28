@@ -78,7 +78,7 @@ def save(c,cid,q,a):
              (mid,cid,'assistant',a['content'],int(bool(a.get('failed'))),json.dumps(a.get('metrics')))])
         if a.get('citations'):
             k,docs=scope(c,cid)
-            for n in a['citations']:
+            for n in dict.fromkeys(a['citations']):
                 h=a['hits'][n-1]
                 m=h['metadata']
                 if n<1 or m['knowledge_base_id']!=k or m['document_id'] not in {d['id'] for d in docs} or not db.execute(
