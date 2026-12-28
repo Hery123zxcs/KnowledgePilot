@@ -6,24 +6,28 @@ from streaming import retrieval_question
 from model_gateway import answer, Blocked
 from experiment_metrics import record, redact
 import json
-from conversation_ui import sources
+from conversation_ui import sources,source_cards,bubble
 import conversations as cv
 from conversation_ui import choose
 
 def render_message(message, debug):
-    with st.chat_message(message['role']):
+    if message['role']=='user':
+        bubble(message['content'])
+        return
+    source_cards(message)
+    with st.container(key='kp_answer_'+str(message.get('answer_id') or id(message))):
         st.text(message['content'])
         sources(message)
         if message.get('answer_id'):
             from answer_tools import actions
             actions(message)
-        if debug and message.get('metrics'):
-            with st.expander('开发诊断'):
-                st.json(message['metrics'])
-                for h in message.get('hits',[]):
-                    if not h: continue
-                    st.text(h['metadata']['name'])
-                    st.text(h['text'])
+    if debug and message.get('metrics'):
+        with st.expander('开发诊断'):
+            st.json(message['metrics'])
+            for h in message.get('hits',[]):
+                if not h: continue
+                st.text(h['metadata']['name'])
+                st.text(h['text'])
 
 def chat(c, mode, k, debug):
     if 'experiments' not in st.session_state: st.session_state.experiments=[]
@@ -42,21 +46,32 @@ def chat(c, mode, k, debug):
             st.button('创建知识库',on_click=lambda:s.update(kp_product='知识库',edit_base='new',detail=None))
             return
         with st.container(key='chat_start'):
-            a,b=st.columns(2)
-            base=a.selectbox('知识库',list(bases),format_func=lambda x:bases[x]['name'])
-            docs={d['id']:d for d in c.docs(base) if d['index_status']=='ready'}
-            if not docs:
-                st.info('暂无已完成索引的文档。')
-                st.button('查看知识库',on_click=lambda:s.update(kp_product='知识库',detail=base))
-                return
-            def display(i):
-                name=docs[i]['file_name']
-                return name+(' · '+i[:6] if sum(d['file_name']==name for d in docs.values())>1 else '')
-            ids=b.multiselect('文档范围',list(docs),format_func=display,placeholder='全部文档',key='scope_'+base)
-            q=st.chat_input('向知识库提问，或继续追问…',max_chars=1200)
+            st.html('<div class="kp-hero">向你的知识库提问</div>')
+            with st.container(key='kp_composer'):
+                draft=st.text_area('向知识库提问',placeholder='向知识库提问，或继续追问…',max_chars=1200,
+                                   label_visibility='collapsed',key='kp_draft')
+                a,b,d=st.columns([2,3,1],vertical_alignment='center')
+                base=a.selectbox('知识库',list(bases),format_func=lambda x:bases[x]['name'],label_visibility='collapsed')
+                docs={d['id']:d for d in c.docs(base) if d['index_status']=='ready'}
+                if not docs:
+                    st.info('暂无已完成索引的文档。')
+                    st.button('查看知识库',on_click=lambda:s.update(kp_product='知识库',detail=base))
+                    return
+                def display(i):
+                    name=docs[i]['file_name']
+                    return name+(' · '+i[:6] if sum(d['file_name']==name for d in docs.values())>1 else '')
+                ids=b.multiselect('文档范围',list(docs),format_func=display,placeholder='全部文档',key='scope_'+base,label_visibility='collapsed')
+                with d.container(key='kp_send'):
+                    if st.button('发送',icon=':material/arrow_upward:',type='primary',help='发送') and draft.strip():
+                        q=draft.strip()
+            st.html('<div class="kp-examples-label">可以这样问</div>')
             with st.container(key='kp_examples'):
-                for choice in ('这份文档的主要结论是什么？','哪些条款存在冲突？','有哪些办理时限？'):
-                    if st.button(choice): q=choice
+                cols=st.columns(3)
+                for col,(tag,choice) in zip(cols,(('总结','这份文档的主要结论是什么？'),('核对','哪些条款存在冲突？'),('查询','有哪些办理时限？'))):
+                    if col.button(tag+'  \n'+choice,key='example_'+tag,width='stretch'): q=choice
+            from html import escape
+            chips=''.join(f'<span class="kp-chip"><b>{escape(d["file_type"].upper())}</b>{escape(d["file_name"])}</span>' for d in docs.values())
+            st.html(f'<div class="kp-source-strip"><span>文档来源</span>{chips}</div>')
     else:
         try:
             thread=cv.get(c,cid)
@@ -68,7 +83,8 @@ def chat(c, mode, k, debug):
         base=thread['knowledge_base_id']
         name=c.base(base)['name'] if base else thread['base_name']
         a,b=st.columns([5,1])
-        a.text(name+' · '+('、'.join(json.loads(thread['names'])) or '全部文档'))
+        from html import escape as _esc
+        a.html(f'<span class="kp-chip">{_esc(name)} · {_esc("、".join(json.loads(thread["names"])) or "全部文档")}</span>')
         if b.button('删除对话'): s.confirm_chat=cid
         if s.get('confirm_chat')==cid:
             st.warning('将删除本对话的消息和引用，已收藏的快照不受影响。')
@@ -82,7 +98,11 @@ def chat(c, mode, k, debug):
         except ValueError as exc:
             st.info(str(exc))
             return
-        q=st.chat_input('向知识库提问，或继续追问…',disabled=bool(task),max_chars=1200)
+        if messages and not messages[-1]['failed'] and not task:
+            with st.container(key='kp_followups',horizontal=True):
+                for choice in ('展开说明','有哪些办理时限？','与上一版有何不同？'):
+                    if st.button(choice,key='followup_'+choice): q=choice
+        q=q or st.chat_input('向知识库提问，或继续追问…',disabled=bool(task),max_chars=1200)
         if messages and messages[-1]['failed'] and not task and st.button('重试'):
             q=messages[-2]['content']
     if q and not task:
@@ -105,7 +125,7 @@ def chat(c, mode, k, debug):
                 continue
             history.extend((question,reply))
         render_message(dict(role='user',content=q),debug)
-        with st.chat_message('assistant'):
+        with st.container(key='kp_answer_streaming'):
             state=st.empty(); preview=st.empty()
             started=time.perf_counter(); retrieval_seconds=None; generation_start=None
             try:

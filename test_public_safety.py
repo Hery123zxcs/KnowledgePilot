@@ -17,7 +17,8 @@ class WorkspaceSafety(unittest.TestCase):
         with patch('knowledge.Catalog',return_value=c),patch('core.Store'),patch('requests.post') as post,patch.object(g,'generate') as api:
             api.side_effect=[g.APIError('error',401),dict(text='回复[1]',citations=[1])]
             app=AppTest.from_file('app.py').run(timeout=30)
-            app.chat_input[0].set_value('问题').run()
+            app.text_area(key='kp_draft').set_value('问题').run()
+            next(x for x in app.button if x.label=='发送').click().run()
             self.assertTrue(any('认证失败' in x.value for x in app.text))
             next(x for x in app.button if x.label=='重试').click().run()
             self.assertFalse(app.exception)

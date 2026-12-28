@@ -26,7 +26,7 @@ export default function({parentElement,data:d}) {
    return b
  }
  function copy(p,t){
-   button(p,'复制回答','⧉',async()=>{
+   button(p,'复制回答','复制',async()=>{
      try{await navigator.clipboard.writeText(t);status.textContent='已复制'}
      catch{status.textContent='复制失败，请允许访问剪贴板或手动复制。'}
    })
@@ -44,7 +44,7 @@ export default function({parentElement,data:d}) {
    if(d.list){
      const rows=Object.keys(storage).filter(k=>k.startsWith(prefix+'favorite:'))
         .map(k=>[k,JSON.parse(storage.getItem(k))]).sort((a,b)=>b[1].created_at.localeCompare(a[1].created_at))
-     if(!rows.length) status.textContent='暂无收藏。'
+     if(!rows.length){const e=el(root,'article');e.className='empty';el(e,'strong','暂无收藏');el(e,'p','在回答下方点击收藏，即可保存重要内容，之后可在这里快速查看。收藏的回答会保留引用来源，方便回溯原文。')}
      for(const [k,r] of rows){
        const item=el(root,'article')
        el(item,'strong',r.q)
@@ -75,16 +75,16 @@ export default function({parentElement,data:d}) {
      })
      pressed(votes[type],JSON.parse(storage.getItem(vote))?.feedback_type===type)
    }
-   const star=button(bar,'收藏','☆',b=>{
+   const star=button(bar,'收藏','☆ 收藏',b=>{
       const add=!storage.getItem(key)
       if(add)storage.setItem(key,JSON.stringify({...d,answer_id:d.id,favorite_id:crypto.randomUUID(),created_at:new Date().toISOString()}))
       else storage.removeItem(key)
       pressed(b,add)
-      b.textContent=add?'★':'☆'
+      b.textContent=add?'★ 已收藏':'☆ 收藏'
       status.textContent=add?'已收藏':'已取消收藏'
    })
    pressed(star,!!storage.getItem(key))
-   if(storage.getItem(key))star.textContent='★'
+   if(storage.getItem(key))star.textContent='★ 已收藏'
  }catch{status.textContent='无法读取本地记录，请检查浏览器存储权限。'}
 }
 """,css="""
@@ -95,6 +95,8 @@ export default function({parentElement,data:d}) {
 #tools small{opacity:.82}
 #tools p{white-space:pre-wrap;line-height:1.7}
 #tools article{padding:16px 0;border-bottom:1px solid #8886}
+#tools article.empty{background:#fff;border:1px solid #D8DCE2;border-radius:8px;padding:32px;text-align:center}
+#tools button{padding:0 12px}
 #tools summary{cursor:pointer;margin:12px 0}
 """)
 

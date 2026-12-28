@@ -5,9 +5,10 @@ import conversation_ui
 st.set_page_config(page_title='KnowledgePilot',layout='wide')
 from pathlib import Path
 dark=st.context.theme.type=='dark'
-palette='--ink:#F5F6F8;--sub:#C1C6CE;--line:#494949;--soft:#303030;--paper:#212121;--side:#171717;--chip:#383E49;--ok:#86EFAC' if dark else '--ink:#171A21;--sub:#5B6472;--line:#D8DCE2;--soft:#F5F6F8;--paper:#FFFFFF;--side:#F9F9F9;--chip:#E9EDF4;--ok:#15803D'
+palette='--ink:#F5F6F8;--sub:#C1C6CE;--line:#494949;--soft:#303030;--paper:#212121;--side:#171717;--chip:#383E49;--ok:#86EFAC;--bg:#171717;--accent:#8AB4FF;--warn:#FBBF24;--bad:#FCA5A5' if dark else '--ink:#171A21;--sub:#5B6472;--line:#D8DCE2;--soft:#EEF0F3;--paper:#FFFFFF;--side:#F7F8FA;--chip:#EAF0FE;--ok:#15803D;--bg:#EEF0F3;--accent:#145FE0;--warn:#B45309;--bad:#B91C1C'
 st.html('<style>:root{'+palette+'}'+Path(__file__).with_name('theme.css').read_text(encoding='utf-8')+'</style>')
 st.sidebar.title('KnowledgePilot')
+st.sidebar.caption('知识助手')
 
 
 @st.cache_resource
@@ -69,10 +70,12 @@ if developer:
     mode,k=state.get('dev_mode','hybrid'),state.get('dev_k',5)
 state.kp_debug=debug
 layout='reading' if page in ('知识问答','问答历史','系统设置') else 'management'
+subtitles={'知识库':'管理知识库、文档与索引状态。','问答历史':'查看、搜索和管理历史对话。','我的收藏':'收藏的重要回答会显示在这里。','系统设置':'调整模型与回答偏好，设置会自动保存。'}
 if page=='知识问答':
     st.html('<span class="kp_title reading" hidden></span>')
 else:
-    st.html(f'<div class="kp_title {layout}"><strong>{label(page)}</strong></div>')
+    sub=f'<span>{subtitles[page]}</span>' if page in subtitles else ''
+    st.html(f'<div class="kp_title {layout}"><strong>{label(page)}</strong>{sub}</div>')
 if page=='检索调试':
     from workspace_ui import STATUS
     bases={b['id']:b for b in db.bases()}
@@ -109,10 +112,14 @@ elif page=='系统设置':
         with st.container(key='setting_'+title):
             st.subheader(title)
             st.text(description)
-    setting('运行环境','独立临时工作区 · 提问和相关片段会发送至模型服务商。' if temporary else '本机单用户工作区 · 请勿共享访问地址或浏览器配置。')
-    state.prefer_reasoning=st.toggle('深度推理',value=state.get('prefer_reasoning',False),help='仅影响之后的提问。')
-    setting('外观','通过右上角菜单中的 Settings 切换浅色或深色主题。')
-    setting('问答历史','刷新或断开后会话资料可能丢失。' if temporary else '对话和引用保存在本机工作区。删除对话不会删除收藏。')
+    with st.container(key='settings_panel'):
+        setting('运行环境','独立临时工作区 · 提问和相关片段会发送至模型服务商。' if temporary else '本机单用户工作区 · 请勿共享访问地址或浏览器配置。')
+        with st.container(key='setting_深度推理'):
+            st.subheader('深度推理')
+            st.text('仅影响之后的提问。')
+            state.prefer_reasoning=st.toggle('深度推理',value=state.get('prefer_reasoning',False),label_visibility='collapsed')
+        setting('外观','通过右上角菜单中的 Settings 切换浅色或深色主题。')
+        setting('问答历史','刷新或断开后会话资料可能丢失。' if temporary else '对话和引用保存在本机工作区。删除对话不会删除收藏。')
 elif console:
     if page=='评测记录':
         from retrieval_ui import history

@@ -2,6 +2,14 @@ from pathlib import Path
 import streamlit as st
 import sqlite3
 from knowledge import MAX
+from html import escape
+
+def badge(status):
+    cls={'ready':'ok','empty':'','partial_failure':'warn','processing':'warn','failed':'bad'}.get(status,'')
+    return f'<span class="kp-badge {cls}">{STATUS.get(status,status)}</span>'
+
+def fmt_size(n):
+    return f'{n/1048576:.1f} MB' if n>=1048576 else f'{n/1024:.1f} KB' if n>=1024 else f'{n} 字节'
 
 STATUS={'ready':'已就绪','empty':'空知识库','partial_failure':'部分处理失败','processing':'正在处理','failed':'处理失败'}
 def phase(d):
@@ -48,8 +56,8 @@ def page(c):
             st.rerun()
     else:
         a,b=st.columns([4,1],vertical_alignment='bottom')
-        query=a.text_input('搜索知识库',placeholder='名称或描述',label_visibility='collapsed')
-        if b.button('创建知识库',type='primary'): s.edit_base=edit='new'
+        query=a.text_input('搜索知识库',placeholder='搜索知识库…',label_visibility='collapsed')
+        if b.button('创建知识库',type='primary',icon=':material/add:'): s.edit_base=edit='new'
     if edit:
         old=next((x for x in bases if x['id']==edit),{})
         if editing and not old:
@@ -71,16 +79,16 @@ def page(c):
         if editing: return
     if not bases:
         st.info('暂无知识库，请先创建。');return
-    widths=[3,3,1.5,2,3,4]
-    with st.container(key='kb_table'):
-        headers=['知识库名称','描述','文档数量','状态','创建时间 · UTC','操作']
-        row(widths,headers)
-        matches=[x for x in bases if query.casefold() in (x['name']+' '+(x['description'] or '')).casefold()]
-        if not matches: st.caption('没有匹配的知识库。')
-        for x in matches:
-            button=row(widths,[x['name'],x['description'] or '—',x['document_count'],STATUS[x['status']],x['created_at'] or '未记录'],headers)
-            k=x['id']
-            with button.container(horizontal=True,gap='xsmall'):
+    matches=[x for x in bases if query.casefold() in (x['name']+' '+(x['description'] or '')).casefold()]
+    if not matches: st.caption('没有匹配的知识库。')
+    for i,x in enumerate(matches):
+        if i%2==0: cols=st.columns(2)
+        k=x['id']
+        with cols[i%2].container(key='kb_card_'+k):
+            st.text(x['name'])
+            st.caption(x['description'] or '暂无描述')
+            st.html(badge(x['status'])+f' <span class="meta">{x["document_count"]} 个文档 · 更新 {escape(x["updated_at"] or "未记录")} · UTC</span>')
+            with st.container(horizontal=True,gap='xsmall'):
                 st.button('查看',key='view_'+k,on_click=open_base,args=(k,))
                 st.button('编辑',key='edit_'+k,on_click=lambda i=k:s.update(edit_base=i,confirm_base=None))
                 if st.button('删除',key='remove_'+k): s.confirm_base=k
@@ -96,10 +104,12 @@ def detail(c,k):
     s=st.session_state
     base=c.base(k)
     docs=c.docs(k)
-    st.text(base['name'])
-    st.text(base['description'] or '暂无描述')
-    st.caption(f"{len(docs)} 份文档 · {STATUS[base['status']]}　创建 {base['created_at'] or '未记录'}　更新 {base['updated_at'] or '未记录'} · UTC")
-    with st.expander('上传文档',expanded=not docs):
+    with st.container(key='kp_detail_head'):
+        st.text(base['name'])
+        st.caption(base['description'] or '暂无描述')
+        st.html(badge(base['status'])+f' <span class="meta">{len(docs)} 份文档 · 创建 {escape(base["created_at"] or "未记录")} · 更新 {escape(base["updated_at"] or "未记录")} · UTC</span>')
+    with st.container(key='kp_upload_panel'):
+        st.subheader('上传文档')
         if s.get('temporary'): st.caption('临时空间最多 16 份、共 12 MiB，单份最多 200 页、100 个片段。请勿上传敏感资料。')
         upload_version=s.get('upload_version',0)
         files=st.file_uploader('PDF、UTF-8 TXT、Markdown · 每份最多 10 MiB',type=['pdf','md','txt'],accept_multiple_files=True,key=f'files_{k}_{upload_version}')
@@ -137,20 +147,25 @@ def detail(c,k):
     page=st.number_input('页码',1,pages,1,key=f'page_{k}_{pages}') if pages>1 else 1
     st.caption(f'共 {len(filtered)} 份 · 第 {page}/{pages} 页')
     portion=filtered[(page-1)*10:page*10]
-    for i,x in enumerate(portion):
-        if i%2==0: cols=st.columns(2)
-        ident=x['id']
-        with cols[i%2].container(border=True,key='card_'+ident):
-            a,b=st.columns([5,1])
-            a.text('▤  '+x['file_name'])
-            with b.popover('⋯'):
+    with c.tx() as db:
+        chunks={r[0]:r[1] for r in db.execute('SELECT document_id,count(*) FROM chunks WHERE knowledge_base_id=? GROUP BY document_id',(k,))}
+    with st.container(key='doc_rows'):
+        head=st.columns([4,1,1.4,1.2,2,2,1])
+        for col,label in zip(head,('文件名','类型','大小','分块数','状态','更新时间 · UTC','操作')): col.caption(label)
+        for x in portion:
+            ident=x['id']
+            cols=st.columns([4,1,1.4,1.2,2,2,1],vertical_alignment='center')
+            cols[0].text(x['file_name'])
+            cols[1].caption(x['file_type'].upper())
+            cols[2].caption(fmt_size(x['file_size']))
+            cols[3].caption(str(chunks.get(ident,0)))
+            cls='ok' if phase(x)=='已完成' else 'bad' if '失败' in phase(x) else 'warn'
+            cols[4].html(f'<span class="kp-badge {cls}">{phase(x)}</span>')
+            cols[5].caption(x['updated_at'] or x['created_at'] or '未记录')
+            with cols[6].popover('⋯'):
                 if st.button('预览',key='show_'+ident): s.preview=ident
                 if st.button('重新处理',key='retry_'+ident): action(lambda:c.process(k,ident,st.empty().text))
                 if st.button('删除',key='del_'+ident): s.confirm_doc=ident
-            st.caption(f"{x['file_type'].upper()} · {x['file_size']:,} 字节 · {x['created_at'] or '未记录'}")
-            parse={'failed':'失败','parsed':'完成','parsing':'处理中','uploaded':'已上传'}.get(x['parse_status'],'待处理')
-            index={'ready':'完成','failed':'失败','indexing':'处理中','deleting':'删除中'}.get(x['index_status'],'待处理')
-            st.text(f'解析 {parse}   ·   索引 {index}')
             if x['error']: st.caption(x['error'])
             if s.get('confirm_doc')==ident:
                 st.warning('将删除原件和索引。历史引用和收藏仅保留快照，指定此文档的聊天将暂停追问。')

@@ -54,17 +54,18 @@ class Regression(unittest.TestCase):
         with patch('knowledge.Catalog',return_value=c),patch('core.Store'):
             app=AppTest.from_file('app.py').run(timeout=30)
             self.assertEqual(len(app.exception),0)
-            self.assertEqual(len(app.chat_input),1)
+            self.assertEqual(len(app.text_area),1)
             self.assertEqual(len(app.json),0)
             self.assertEqual(len(app.title),1)
             result={'text':'团队版99元[1]','citations':[1],'seconds':1,'usage':{},'model':'test','first_token_seconds':0.1}
             with patch('chat_ui.answer',return_value=result) as generate:
-                app.chat_input[0].set_value('团队版多少钱？').run()
+                app.text_area(key='kp_draft').set_value('团队版多少钱？').run()
+                next(x for x in app.button if x.label=='发送').click().run()
                 self.assertEqual(len(app.exception),0)
-                self.assertEqual(len(app.chat_message),2)
+                self.assertEqual(len(app.chat_message),0)
                 app.chat_input[0].set_value('它有哪些角色？').run()
                 self.assertEqual(len(app.exception),0)
                 self.assertEqual(len(generate.call_args.args[-1]),2)
-                self.assertEqual(len(app.chat_message),4)
+                self.assertEqual(len(app.chat_message),0)
 
 if __name__=='__main__': unittest.main(verbosity=2)
