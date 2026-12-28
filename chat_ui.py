@@ -126,6 +126,8 @@ def chat(c, mode, k, debug):
             history.extend((question,reply))
         render_message(dict(role='user',content=q),debug)
         with st.container(key='kp_answer_streaming'):
+            # Reserve space so streaming text growth doesn't shift layout.
+            st.html('<style>.st-key-kp_answer_streaming{min-height:160px}</style>')
             state=st.empty(); preview=st.empty()
             started=time.perf_counter(); retrieval_seconds=None; generation_start=None
             try:
