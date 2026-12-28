@@ -271,3 +271,52 @@
     animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* --- 2026-12-28 skills round 2 (taste/impeccable/hallmark/wdg/jakub/baseline) ---
+   Sidebar: head pinned top, settings+foot pinned bottom, only recent
+   conversations scroll. Flex chain through Streamlit's wrappers. */
+.stApp [data-testid=stSidebarContent]{display:flex;flex-direction:column;height:100%;overflow:hidden}
+.stApp [data-testid=stSidebarHeader]{flex:0 0 auto}
+.stApp [data-testid=stSidebarUserContent]{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.stApp [data-testid=stSidebarUserContent]>div{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.stApp [data-testid=stSidebarUserContent] [data-testid=stVerticalBlock]{min-height:0}
+.stApp [data-testid=stSidebarUserContent]>div>[data-testid=stVerticalBlock]{flex:1 1 auto;display:flex;flex-direction:column}
+.stApp .st-key-sidebar_head{flex:0 0 auto}
+.stApp [data-testid=stLayoutWrapper]:has(>.st-key-workspace_nav){flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.stApp .st-key-workspace_nav{flex:1 1 auto;min-height:0;overflow:hidden}
+.stApp [data-testid=stLayoutWrapper]:has(>.st-key-recent_threads){flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.stApp .st-key-recent_threads{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.stApp .st-key-sidebar_foot{flex:0 0 auto}
+.stApp .st-key-sidebar_foot [data-testid=stCaptionContainer]{margin:8px 0 0}
+@media(max-height:560px){
+  .stApp [data-testid=stSidebarContent]{overflow-y:auto}
+  .stApp [data-testid=stSidebarUserContent]{overflow:visible}
+}
+/* browser surfaces from the palette (impeccable craft-floor / wdg dark mode) */
+.stApp ::selection{background:var(--chip);color:var(--ink)}
+.stApp :is([data-testid=stSidebar],[data-testid=stAppViewContainer]){scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+/* tabular numbers wherever digits align (wdg / baseline-ui / jakub) */
+.stApp :is(.kp-badge,.kp-chip,.meta,.records,.st-key-settings_panel,[class*="st-key-kb_card_"],.st-key-doc_rows,[class*="st-key-kp_history_rows"]){font-variant-numeric:tabular-nums}
+/* balanced titles, pretty body, no orphan words (baseline-ui / wdg) */
+.kp-hero,.kp_title strong,.stApp h1,.stApp h2,.stApp h3{text-wrap:balance}
+.stApp p,.kp-source-card .snippet{text-wrap:pretty}
+/* source snippet is body text, not small grey label (taste cards: never) */
+.kp-source-card .snippet{font-size:14px;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+/* flatten nested boxes: citation expanders inside the answer panel become
+   hairline rows, not a third card layer (taste two-levels / hallmark surface ladder) */
+.stApp [class*="st-key-kp_answer_"] [data-testid=stExpander]{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
+.stApp [class*="st-key-kp_answer_"] [data-testid=stExpander] summary{border-radius:6px}
+@media(hover:hover) and (pointer:fine){
+  .stApp [data-testid=stExpander] summary:hover{background:var(--soft)}
+  .stApp .st-key-workspace_nav button:hover{background:var(--soft)}
+}
+/* press feedback on occasional actions only; nav rows stay instant (jakub) */
+.stApp :is(button[kind=primary],.st-key-kp_examples button,.st-key-kp_followups button,.st-key-kp_send button){
+  transition:background-color 160ms cubic-bezier(.23,1,.32,1),border-color 160ms cubic-bezier(.23,1,.32,1),color 160ms cubic-bezier(.23,1,.32,1),transform 120ms cubic-bezier(.23,1,.32,1)}
+.stApp :is(button[kind=primary],.st-key-kp_examples button,.st-key-kp_followups button,.st-key-kp_send button):active{transform:scale(.98)}
+.stApp button{touch-action:manipulation}
+/* long user content must not break rows (wdg content handling / jakub truncate) */
+.stApp [class*="st-key-kb_card_"] [data-testid=stText] pre,
+.stApp [class*="st-key-kp_history_rows"] [data-testid=stMarkdownContainer] p{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.stApp .st-key-doc_rows [data-testid=stColumn]{min-width:0}

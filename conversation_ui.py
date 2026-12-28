@@ -83,7 +83,9 @@ def navigation(c,products):
         head.caption('最近对话')
         add.button('＋',help='新建对话',on_click=choose,width='stretch')
         with st.container(key='recent_threads'):
-            for t in cv.recent(c):
+            threads=cv.recent(c)
+            if not threads: st.caption('暂无对话，提问后会显示在这里。')
+            for t in threads:
                 title=t['title']
                 short=re.sub(r'([\\`*_{}\[\]()#+!|<>])',r'\\\1',title[:14])
                 st.button(short+('…' if len(title)>14 else ''),key='recent_'+t['id'],width='stretch',
