@@ -474,3 +474,32 @@
 @media(max-width:900px){
   .stApp [class*="st-key-kb_row_"] .meta{white-space:normal}
 }
+
+/* --- 2026-12-28 conversational answer state (mockup approved) ---
+   ChatGPT-style thread: user bubble right, assistant plain text, one
+   small source line instead of 参考来源 cards, 760px centered column. */
+.stApp [class*="st-key-kp_thread"]{max-width:760px;width:100%;margin-inline:auto}
+.stApp:has([class*="st-key-kp_thread"]) [data-testid=stBottomBlockContainer]{max-width:824px}
+.stApp:has([class*="st-key-kp_thread"]) [data-testid=stChatInput]{max-width:760px}
+.kp-user-row{display:flex;justify-content:flex-end;margin:28px 0 14px}
+.kp-user-q{background:var(--soft);color:var(--ink);border-radius:18px;padding:10px 16px;
+  font-size:16px;font-weight:400;line-height:1.6;max-width:75%;
+  white-space:pre-wrap;overflow-wrap:anywhere}
+.stApp [class*="st-key-kp_answer_"]{background:transparent;border:0;border-radius:0;
+  padding:2px 0 10px;gap:6px;margin-bottom:4px}
+.kp-answer-text{font-size:16px;line-height:1.75;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty}
+.kp-cite{color:var(--accent);font-size:12px;font-weight:600;margin-left:1px}
+.kp-src-line{display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}
+.kp-src summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  color:var(--sub);font-size:13px;cursor:pointer;list-style:none;border-radius:6px}
+.kp-src summary::-webkit-details-marker{display:none}
+.kp-src summary svg{flex:0 0 auto}
+@media(hover:hover) and (pointer:fine){.kp-src summary:hover{color:var(--accent)}}
+.kp-src[open]{flex:1 1 100%}
+.kp-src-body{border-top:1px solid var(--line);padding:12px 2px 4px;font-size:14px;
+  line-height:1.7;color:color-mix(in srgb,var(--ink) 85%,transparent);
+  white-space:pre-wrap;overflow-wrap:anywhere}
+.kp-src summary::before{content:"";flex:0 0 auto;width:14px;height:14px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E") center/contain no-repeat}

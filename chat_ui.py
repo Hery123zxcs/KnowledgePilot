@@ -6,7 +6,7 @@ from streaming import retrieval_question
 from model_gateway import answer, Blocked
 from experiment_metrics import record, redact
 import json
-from conversation_ui import sources,source_cards,bubble
+from conversation_ui import sources,bubble,answer_text
 import conversations as cv
 from conversation_ui import choose
 
@@ -14,9 +14,8 @@ def render_message(message, debug):
     if message['role']=='user':
         bubble(message['content'])
         return
-    source_cards(message)
     with st.container(key='kp_answer_'+str(message.get('answer_id') or id(message))):
-        st.text(message['content'])
+        answer_text(message['content'])
         sources(message)
         if message.get('answer_id'):
             from answer_tools import actions
@@ -80,31 +79,32 @@ def chat(c, mode, k, debug):
             st.warning(str(exc))
             st.button('新建对话',on_click=choose)
             return
-        base=thread['knowledge_base_id']
-        name=c.base(base)['name'] if base else thread['base_name']
-        a,b=st.columns([5,1])
-        from html import escape as _esc
-        a.html(f'<span class="kp-chip">{_esc(name)} · {_esc("、".join(json.loads(thread["names"])) or "全部文档")}</span>')
-        if b.button('删除对话'): s.confirm_chat=cid
-        if s.get('confirm_chat')==cid:
-            st.warning('将删除本对话的消息和引用，已收藏的快照不受影响。')
-            if st.button('确认删除对话'):
-                cv.remove(c,cid)
-                choose()
-                st.rerun()
-            if st.button('取消删除'): s.confirm_chat=None;st.rerun()
-        for message in messages: render_message(message,debug)
-        try: cv.scope(c,cid)
-        except ValueError as exc:
-            st.info(str(exc))
-            return
-        if messages and not messages[-1]['failed'] and not task:
-            with st.container(key='kp_followups',horizontal=True):
-                for choice in ('展开说明','有哪些办理时限？','与上一版有何不同？'):
-                    if st.button(choice,key='followup_'+choice): q=choice
-        q=q or st.chat_input('向知识库提问，或继续追问…',disabled=bool(task),max_chars=1200)
-        if messages and messages[-1]['failed'] and not task and st.button('重试'):
-            q=messages[-2]['content']
+        with st.container(key='kp_thread'):
+            base=thread['knowledge_base_id']
+            name=c.base(base)['name'] if base else thread['base_name']
+            a,b=st.columns([5,1])
+            from html import escape as _esc
+            a.html(f'<span class="kp-chip">{_esc(name)} · {_esc("、".join(json.loads(thread["names"])) or "全部文档")}</span>')
+            if b.button('删除对话'): s.confirm_chat=cid
+            if s.get('confirm_chat')==cid:
+                st.warning('将删除本对话的消息和引用，已收藏的快照不受影响。')
+                if st.button('确认删除对话'):
+                    cv.remove(c,cid)
+                    choose()
+                    st.rerun()
+                if st.button('取消删除'): s.confirm_chat=None;st.rerun()
+            for message in messages: render_message(message,debug)
+            try: cv.scope(c,cid)
+            except ValueError as exc:
+                st.info(str(exc))
+                return
+            if messages and not messages[-1]['failed'] and not task:
+                with st.container(key='kp_followups',horizontal=True):
+                    for choice in ('展开说明','有哪些办理时限？','与上一版有何不同？'):
+                        if st.button(choice,key='followup_'+choice): q=choice
+            q=q or st.chat_input('向知识库提问，或继续追问…',disabled=bool(task),max_chars=1200)
+            if messages and messages[-1]['failed'] and not task and st.button('重试'):
+                q=messages[-2]['content']
     if q and not task:
         if not cid:
             try: cid=cv.create(c,base,ids,q)
@@ -124,34 +124,35 @@ def chat(c, mode, k, debug):
             if reply['failed'] or any(h and h.get('unavailable') for h in reply.get('hits',[])):
                 continue
             history.extend((question,reply))
-        render_message(dict(role='user',content=q),debug)
-        with st.container(key='kp_answer_streaming'):
-            # Reserve space so streaming text growth doesn't shift layout.
-            st.html('<style>.st-key-kp_answer_streaming{min-height:160px}</style>')
-            state=st.empty(); preview=st.empty()
-            started=time.perf_counter(); retrieval_seconds=None; generation_start=None
-            try:
-                state.caption('正在检索…')
-                started=time.perf_counter()
-                query=retrieval_question(q,history)
-                rewrite_seconds=time.perf_counter()-started
-                hits=cv.search(c,cid,query,task['k'],task['mode'])
-                retrieval_seconds=time.perf_counter()-started
-                if not hits: raise APIError('知识库中没有足够证据。')
-                state.caption('正在生成…（流式预览，完成后校验引用）')
-                generation_start=time.perf_counter()
-                result=answer(q,hits,st.session_state,lambda s:preview.text(s+' ▌'),task['reasoning'],task['model'],history,base_id=base)
-                metrics=record(task,result,retrieval_seconds,time.perf_counter()-started)
-                metrics.update(original_query=redact(q),retrieval_query=redact(query),rewrite_seconds=rewrite_seconds,rewrite_tokens=0)
-                st.session_state.experiments.append(metrics)
-                reply=dict(content=result['text'],hits=hits,citations=result['citations'],metrics=metrics)
-                state.empty(); preview.empty()
-            except Exception as exc:
-                preview.empty(); state.empty()
-                message=str(exc) if isinstance(exc,(APIError,Blocked)) else '请求失败，请检查配置或网络后重试。'
-                metrics=record(task,{'seconds':time.perf_counter()-generation_start if generation_start else None},retrieval_seconds,time.perf_counter()-started,'failed')
-                st.session_state.experiments.append(metrics)
-                reply=dict(content=message,failed=True,metrics=metrics)
+        with st.container(key='kp_thread_live'):
+            render_message(dict(role='user',content=q),debug)
+            with st.container(key='kp_answer_streaming'):
+                # Reserve space so streaming text growth doesn't shift layout.
+                st.html('<style>.st-key-kp_answer_streaming{min-height:160px}</style>')
+                state=st.empty(); preview=st.empty()
+                started=time.perf_counter(); retrieval_seconds=None; generation_start=None
+                try:
+                    state.caption('正在检索…')
+                    started=time.perf_counter()
+                    query=retrieval_question(q,history)
+                    rewrite_seconds=time.perf_counter()-started
+                    hits=cv.search(c,cid,query,task['k'],task['mode'])
+                    retrieval_seconds=time.perf_counter()-started
+                    if not hits: raise APIError('知识库中没有足够证据。')
+                    state.caption('正在生成…（流式预览，完成后校验引用）')
+                    generation_start=time.perf_counter()
+                    result=answer(q,hits,st.session_state,lambda s:preview.text(s+' ▌'),task['reasoning'],task['model'],history,base_id=base)
+                    metrics=record(task,result,retrieval_seconds,time.perf_counter()-started)
+                    metrics.update(original_query=redact(q),retrieval_query=redact(query),rewrite_seconds=rewrite_seconds,rewrite_tokens=0)
+                    st.session_state.experiments.append(metrics)
+                    reply=dict(content=result['text'],hits=hits,citations=result['citations'],metrics=metrics)
+                    state.empty(); preview.empty()
+                except Exception as exc:
+                    preview.empty(); state.empty()
+                    message=str(exc) if isinstance(exc,(APIError,Blocked)) else '请求失败，请检查配置或网络后重试。'
+                    metrics=record(task,{'seconds':time.perf_counter()-generation_start if generation_start else None},retrieval_seconds,time.perf_counter()-started,'failed')
+                    st.session_state.experiments.append(metrics)
+                    reply=dict(content=message,failed=True,metrics=metrics)
         try: cv.save(c,cid,q,reply)
         except ValueError as exc:
             st.error(str(exc));return

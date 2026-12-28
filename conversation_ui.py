@@ -17,7 +17,14 @@ def fmt_time(value):
     return f'{prefix}{dt.month}月{dt.day}日 {dt:%H:%M}'
 
 def bubble(text):
-    st.html(f'<div class="kp-user-q">{escape(text)}</div>')
+    # ChatGPT-style: user question is a right-aligned light bubble.
+    st.html(f'<div class="kp-user-row"><div class="kp-user-q">{escape(text)}</div></div>')
+
+def answer_text(text):
+    # Assistant reply is plain document text (no card); [n] citations render
+    # as small royal-blue superscripts. Escape first, then style markers.
+    styled=re.sub(r'\[(\d+)\]',r'<sup class="kp-cite">[\1]</sup>',escape(text))
+    st.html(f'<div class="kp-answer-text">{styled}</div>')
 
 def show_turn(turn,show_question=True):
     if show_question: bubble(turn['q'])
@@ -25,8 +32,7 @@ def show_turn(turn,show_question=True):
         st.error(turn['error'])
         return
     if turn.get('cached'): st.caption('本次会话已生成的回答')
-    source_cards(turn)
-    st.text(turn['text'])
+    answer_text(turn['text'])
     sources(turn)
     from answer_tools import actions
     actions(turn)
@@ -42,28 +48,23 @@ def cited_hits(turn):
             out.append((number,turn['hits'][number-1]))
     return out
 
-def source_cards(turn):
-    cited=cited_hits(turn)
-    if not cited: return
-    st.html('<div class="kp-sources-label">参考来源</div>')
-    with st.container(key='kp_source_cards_'+str(turn.get('answer_id') or id(turn))):
-        cols=st.columns(min(len(cited),3))
-        for col,(number,hit) in zip(cols,cited[:3]):
-            m=hit['metadata']
-            page=f" · 第 {m['page']} 页" if m.get('page') else ''
-            snippet=' '.join(hit['text'].split())[:64]
-            col.html(f'<div class="kp-source-card"><strong>[{number}] {escape(m["name"])}</strong>'
-                     f'<span class="meta">{escape(turn.get("base",""))}{page}</span>'
-                     f'<span class="snippet">{escape(snippet)}…</span></div>')
 
 def sources(turn):
-    if turn.get('citations'): st.caption('引用来源 · 回答时原文')
-    for number,hit in cited_hits(turn):
+    # One small source line under the answer (no 参考来源 heading, no cards):
+    # document icon + file name per cited source, side by side; clicking a
+    # source expands the original text in a hairline row below.
+    cited=cited_hits(turn)
+    if not cited: return
+    parts=[]
+    for number,hit in cited:
         m=hit['metadata']
-        with st.expander(f"[{number}] {m['name']} · 查看原文"):
-            if hit.get('unavailable'): st.warning('来源文档已删除或不可访问，仅展示历史快照。')
-            if m.get('page'): st.caption(f"第 {m['page']} 页")
-            st.text(hit['text'])
+        page=f" · 第 {m['page']} 页" if m.get('page') else ''
+        warn='来源文档已删除或不可访问，仅展示历史快照。\n' if hit.get('unavailable') else ''
+        parts.append(
+            f'<details class="kp-src"><summary>'
+            f'<span>[{number}] {escape(m["name"])}{escape(page)}</span></summary>'
+            f'<div class="kp-src-body">{escape(warn+hit["text"])}</div></details>')
+    st.html('<div class="kp-src-line">'+''.join(parts)+'</div>')
 
 def choose(cid=None):
     st.session_state.update(cid=cid,kp_product='知识问答',pending=None,confirm_chat=None)
