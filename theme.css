@@ -217,3 +217,12 @@
 .stApp .st-key-workspace_nav [data-testid=stHorizontalBlock]{align-items:center}
 .stApp .st-key-workspace_nav [data-testid=stCaptionContainer]{margin:0;display:flex;align-items:center;min-height:44px}
 .stApp .st-key-workspace_nav [data-testid=stCaptionContainer] p{margin:0}
+/* --- 2026-12-28 base colors: light sidebar #F9F9F9 / workspace #FFFFFF; dark sidebar #171717 / workspace #212121 --- */
+.stApp{background:var(--bg)}
+.stApp [data-testid=stSidebar]{background:var(--side)}
+.stApp [data-testid=stSidebar]>div:first-child{background:var(--side)}
+.stApp .st-key-kp_composer [data-testid=stSelectbox] [data-baseweb=select]>div,
+.stApp .st-key-kp_composer [data-testid=stMultiSelect] [data-baseweb=select]>div{background:var(--bg)}
+.stApp .st-key-kp_examples button[kind=secondary]:hover{background:var(--soft)}
+.kp-badge{background:var(--bg)}
+.stApp [data-testid=stChatInput] [data-baseweb=textarea],.stApp [data-testid=stChatInput] textarea{background:transparent}

@@ -5,7 +5,7 @@ import conversation_ui
 st.set_page_config(page_title='KnowledgePilot',layout='wide')
 from pathlib import Path
 dark=st.context.theme.type=='dark'
-palette='--ink:#F5F6F8;--sub:#C1C6CE;--line:#494949;--soft:#303030;--paper:#212121;--side:#171717;--chip:#383E49;--ok:#86EFAC;--bg:#171717;--accent:#8AB4FF;--warn:#FBBF24;--bad:#FCA5A5' if dark else '--ink:#171A21;--sub:#5B6472;--line:#D8DCE2;--soft:#EEF0F3;--paper:#FFFFFF;--side:#F7F8FA;--chip:#EAF0FE;--ok:#15803D;--bg:#EEF0F3;--accent:#145FE0;--warn:#B45309;--bad:#B91C1C'
+palette='--ink:#F5F6F8;--sub:#C1C6CE;--line:#3D3D3D;--soft:#303030;--paper:#2A2A2A;--side:#171717;--chip:#2E3A52;--ok:#86EFAC;--bg:#212121;--accent:#8AB4FF;--warn:#FBBF24;--bad:#FCA5A5' if dark else '--ink:#171A21;--sub:#5B6472;--line:#E5E5E5;--soft:#F0F0F0;--paper:#F9F9F9;--side:#F9F9F9;--chip:#EAF0FE;--ok:#15803D;--bg:#FFFFFF;--accent:#145FE0;--warn:#B45309;--bad:#B91C1C'
 st.html('<style>:root{'+palette+'}'+Path(__file__).with_name('theme.css').read_text(encoding='utf-8')+'</style>')
 st.sidebar.title('KnowledgePilot')
 st.sidebar.caption('知识助手')
