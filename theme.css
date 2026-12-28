@@ -213,3 +213,7 @@
 .stApp .st-key-recent_head{flex-wrap:nowrap!important;align-items:center}
 .stApp .st-key-recent_head>[data-testid=stElementContainer]:first-child{flex:1 1 auto;width:auto!important}
 .stApp .st-key-recent_head>[data-testid=stElementContainer]:last-child{flex:0 0 auto}
+/* recent-conversations header: caption and + on one line */
+.stApp .st-key-workspace_nav [data-testid=stHorizontalBlock]{align-items:center}
+.stApp .st-key-workspace_nav [data-testid=stCaptionContainer]{margin:0;display:flex;align-items:center;min-height:44px}
+.stApp .st-key-workspace_nav [data-testid=stCaptionContainer] p{margin:0}

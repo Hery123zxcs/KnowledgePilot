@@ -3,6 +3,7 @@ import streamlit as st
 import sqlite3
 from knowledge import MAX
 from html import escape
+from conversation_ui import fmt_time
 
 def badge(status):
     cls={'ready':'ok','empty':'','partial_failure':'warn','processing':'warn','failed':'bad'}.get(status,'')
@@ -87,7 +88,7 @@ def page(c):
         with cols[i%2].container(key='kb_card_'+k):
             st.text(x['name'])
             st.caption(x['description'] or '暂无描述')
-            st.html(badge(x['status'])+f' <span class="meta">{x["document_count"]} 个文档 · 更新 {escape(x["updated_at"] or "未记录")} · UTC</span>')
+            st.html(badge(x['status'])+f' <span class="meta">{x["document_count"]} 个文档 · 更新于 {escape(fmt_time(x["updated_at"]))}</span>')
             with st.container(horizontal=True,gap='xsmall'):
                 st.button('查看',key='view_'+k,on_click=open_base,args=(k,))
                 st.button('编辑',key='edit_'+k,on_click=lambda i=k:s.update(edit_base=i,confirm_base=None))
@@ -107,7 +108,7 @@ def detail(c,k):
     with st.container(key='kp_detail_head'):
         st.text(base['name'])
         st.caption(base['description'] or '暂无描述')
-        st.html(badge(base['status'])+f' <span class="meta">{len(docs)} 份文档 · 创建 {escape(base["created_at"] or "未记录")} · 更新 {escape(base["updated_at"] or "未记录")} · UTC</span>')
+        st.html(badge(base['status'])+f' <span class="meta">{len(docs)} 份文档 · 创建于 {escape(fmt_time(base["created_at"]))} · 更新于 {escape(fmt_time(base["updated_at"]))}</span>')
     with st.container(key='kp_upload_panel'):
         st.subheader('上传文档')
         if s.get('temporary'): st.caption('临时空间最多 16 份、共 12 MiB，单份最多 200 页、100 个片段。请勿上传敏感资料。')
@@ -151,7 +152,7 @@ def detail(c,k):
         chunks={r[0]:r[1] for r in db.execute('SELECT document_id,count(*) FROM chunks WHERE knowledge_base_id=? GROUP BY document_id',(k,))}
     with st.container(key='doc_rows'):
         head=st.columns([4,1,1.4,1.2,2,2,1])
-        for col,label in zip(head,('文件名','类型','大小','分块数','状态','更新时间 · UTC','操作')): col.caption(label)
+        for col,label in zip(head,('文件名','类型','大小','分块数','状态','更新时间','操作')): col.caption(label)
         for x in portion:
             ident=x['id']
             cols=st.columns([4,1,1.4,1.2,2,2,1],vertical_alignment='center')
@@ -161,7 +162,7 @@ def detail(c,k):
             cols[3].caption(str(chunks.get(ident,0)))
             cls='ok' if phase(x)=='已完成' else 'bad' if '失败' in phase(x) else 'warn'
             cols[4].html(f'<span class="kp-badge {cls}">{phase(x)}</span>')
-            cols[5].caption(x['updated_at'] or x['created_at'] or '未记录')
+            cols[5].caption(fmt_time(x['updated_at'] or x['created_at']))
             with cols[6].popover('⋯'):
                 if st.button('预览',key='show_'+ident): s.preview=ident
                 if st.button('重新处理',key='retry_'+ident): action(lambda:c.process(k,ident,st.empty().text))

@@ -4,6 +4,18 @@ import streamlit as st
 import re
 from html import escape
 
+def fmt_time(value):
+    """SQLite CURRENT_TIMESTAMP (UTC) -> Asia/Shanghai display, e.g. 12月28日 17:21."""
+    from datetime import datetime,timezone,timedelta
+    if not value: return '未记录'
+    try: dt=datetime.fromisoformat(str(value).replace('Z','+00:00'))
+    except ValueError: return str(value)
+    if dt.tzinfo is None: dt=dt.replace(tzinfo=timezone.utc)
+    dt=dt.astimezone(timezone(timedelta(hours=8)))
+    now=datetime.now(timezone(timedelta(hours=8)))
+    prefix=f'{dt.year}年' if dt.year!=now.year else ''
+    return f'{prefix}{dt.month}月{dt.day}日 {dt:%H:%M}'
+
 def bubble(text):
     st.html(f'<div class="kp-user-q">{escape(text)}</div>')
 
@@ -63,9 +75,9 @@ def navigation(c,products):
             st.button(name,key='nav_'+name,width='stretch',type='primary' if page==name else 'secondary',
                       icon=icons.get(name),on_click=lambda:s.update(kp_product=name,detail=None,edit_base=None))
         link(products[0])
-        with st.container(key='recent_head',horizontal=True,vertical_alignment='center'):
-            st.caption('最近对话')
-            st.button('＋',help='新建对话',on_click=choose)
+        head,add=st.columns([4,1],vertical_alignment='center')
+        head.caption('最近对话')
+        add.button('＋',help='新建对话',on_click=choose,width='stretch')
         with st.container(key='recent_threads'):
             for t in cv.recent(c):
                 title=t['title']
@@ -81,9 +93,13 @@ def history(c):
     rows=cv.recent(c,query.strip())
     if not rows: st.caption('暂无匹配的对话。')
     from datetime import datetime,timezone,timedelta
-    today=datetime.now(timezone.utc).date()
+    shanghai=timezone(timedelta(hours=8))
+    today=datetime.now(shanghai).date()
     def group(t):
-        try: day=datetime.fromisoformat(t['updated_at']).date()
+        try:
+            dt=datetime.fromisoformat(str(t['updated_at']).replace('Z','+00:00'))
+            if dt.tzinfo is None: dt=dt.replace(tzinfo=timezone.utc)
+            day=dt.astimezone(shanghai).date()
         except (TypeError,ValueError): return '更早'
         return '今天' if day==today else '昨天' if day==today-timedelta(days=1) else '更早'
     for name in ('今天','昨天','更早'):
@@ -94,7 +110,7 @@ def history(c):
             for t in part:
                 a,b=st.columns([5,1],vertical_alignment='center')
                 a.text(t['title'])
-                a.html(f'<span class="kp-chip">{escape(t["base_name"])}</span> <span class="meta">{escape(t["updated_at"] or "")} UTC</span>')
+                a.html(f'<span class="kp-chip">{escape(t["base_name"])}</span> <span class="meta">{escape(fmt_time(t["updated_at"]))}</span>')
                 b.button('打开',key='open_'+t['id'],on_click=choose,args=(t['id'],))
     archive=Path(__file__).parent/'portfolio'/'paired.json'
     st.subheader('示例问答')
