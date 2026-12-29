@@ -7,6 +7,7 @@ import requests
 from dotenv import load_dotenv
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
+from alias_index import alias_for
 from query_rewrite import interleave, rewrite_query
 from retrieval_terms import expand_query
 
@@ -82,7 +83,11 @@ class Store:
         if mode in ('bm25','hybrid'):
             # Synonym expansion bridges colloquial questions and formal
             # rule wording for exact-match BM25; vector keeps the original.
-            index = BM25Okapi([tokens(t) for t in data['documents']])
+            # Seeded rule chunks carry offline colloquial aliases (doc
+            # expansion, alias_index.json); appending them to the BM25
+            # corpus lets colloquial questions match colloquial wording.
+            # User documents have no alias and are indexed as-is.
+            index = BM25Okapi([tokens(t + ' ' + alias_for(t)) for t in data['documents']])
             def bm25_rank(query):
                 b = index.get_scores(tokens(expand_query(query)))
                 order = sorted(range(n),key=lambda i:float(b[i]),reverse=True)
@@ -94,10 +99,13 @@ class Store:
                 # interleaved with the original ranking, lifts it to
                 # 0.66-0.81 without regressing formal questions. Any
                 # rewrite failure falls back to plain BM25.
+                rankings = [ranks['bm25']]
                 rewritten = rewrite_query(question)
                 if rewritten:
+                    rankings.append(bm25_rank(question + ' ' + rewritten))
+                if len(rankings) > 1:
                     lookup = {identity:i for i,identity in enumerate(data['ids'])}
-                    merged = interleave(ranks['bm25'], bm25_rank(question + ' ' + rewritten))
+                    merged = interleave(*rankings)
                     return [dict(id=identity,text=data['documents'][lookup[identity]],metadata=data['metadatas'][lookup[identity]],score=1/(rank+1)) for rank,identity in enumerate(merged[:k])]
         if mode in ('vector','hybrid'):
             options = {'where':where} if where else {}

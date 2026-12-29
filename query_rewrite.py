@@ -62,16 +62,15 @@ def rewrite_query(question):
     return text
 
 
-def interleave(first, second):
-    """Merge two ranked (id, score) lists alternating, deduped, order kept."""
+def interleave(first, second, *rest):
+    """Merge ranked (id, score) lists round-robin, deduped, order kept."""
+    lists = [first, second, *rest]
     seen, merged = set(), []
-    for pair in zip(first, second):
-        for identity, _score in pair:
-            if identity not in seen:
-                seen.add(identity)
-                merged.append(identity)
-    for identity, _score in list(first) + list(second):
-        if identity not in seen:
-            seen.add(identity)
-            merged.append(identity)
+    for rank in range(max((len(items) for items in lists), default=0)):
+        for items in lists:
+            if rank < len(items):
+                identity = items[rank][0]
+                if identity not in seen:
+                    seen.add(identity)
+                    merged.append(identity)
     return merged
