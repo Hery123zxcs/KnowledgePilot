@@ -7,7 +7,7 @@ import os
 import secrets
 import sqlite3
 import time
-from core import APIError, api_config, validated_api_key
+from core import APIError, api_config, validated_api_key, provider_for_model
 from streaming import generate, bounded_history, PROMPT
 from experiment_metrics import usage_fields
 import usage_limit
@@ -52,8 +52,9 @@ def answer(question,hits,state,on_text,reasoning=False,model=None,history=None,*
     if not q or len(q.encode('utf8'))>1200:
         raise Blocked('请输入问题，长度不超过 1200 个 UTF-8 字节。')
     try:
-        key=validated_api_key()
-        _,default=api_config()
+        provider=provider_for_model(model) if model else 'deepseek'
+        key=validated_api_key(provider)
+        _,default=api_config(provider)
         model=model or default
     except ValueError:
         raise Blocked('模型服务未配置或配置无效，请联系管理员检查 API Key 和模型设置。') from None

@@ -4,7 +4,7 @@ import os
 import re
 import time
 import requests
-from core import api_config, validated_api_key, APIError
+from core import api_config, validated_api_key, provider_for_model, APIError
 
 PROMPT = '''你是 KnowledgePilot 知识库助手。直接回答用户问题，先给结论，然后给必要解释。
 仅输出与问题相关的事实和证据，不主动展开其他业务规则。简洁但不得省略关键事实。
@@ -126,13 +126,15 @@ def tighten_citations(text, max_citations=3):
 def generate(question, hits, on_text, reasoning=False, model=None, history=None):
     if not hits:
         return {'text':'证据不足：当前范围内没有检索结果。','usage':{},'seconds':0,'first_token_seconds':None,'model':None,'citations':[]}
-    key = validated_api_key()
-    base, default = api_config()
+    provider = provider_for_model(model) if model else 'deepseek'
+    key = validated_api_key(provider)
+    base, default = api_config(provider)
     model = model or default
     if not re.fullmatch(r'[A-Za-z0-9_.-]+', model): raise ValueError('模型名称格式不正确。')
     payload = {'model':model,'stream':True,'stream_options':{'include_usage':True},
-               'thinking':{'type':'enabled' if reasoning else 'disabled'},'max_tokens':768,
-               'messages':fit_messages(question,hits,history)}
+               'max_tokens':768,'messages':fit_messages(question,hits,history)}
+    if provider == 'deepseek':
+        payload['thinking'] = {'type':'enabled' if reasoning else 'disabled'}
     start=time.perf_counter(); first=None; text=''; usage={}; done=False; finish=None; actual_model=None
     batcher=TextBatcher(on_text)
     try:

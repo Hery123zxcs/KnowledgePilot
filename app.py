@@ -144,6 +144,15 @@ elif page=='系统设置':
             st.text(description)
     with st.container(key='settings_panel'):
         setting('运行环境','独立临时工作区 · 提问和相关片段会发送至模型服务商。' if temporary else '本机单用户工作区 · 请勿共享访问地址或浏览器配置。')
+        with st.container(key='setting_回答模型'):
+            st.subheader('回答模型')
+            st.text('仅影响之后的提问。')
+            _provider_labels={'deepseek':'DeepSeek','scnet':'SCNet-Max'}
+            _current=state.get('prefer_provider','deepseek')
+            _choice=st.selectbox('回答模型',list(_provider_labels.values()),
+                index=list(_provider_labels).index(_current) if _current in _provider_labels else 0,
+                label_visibility='collapsed')
+            state.prefer_provider='scnet' if _choice=='SCNet-Max' else 'deepseek'
         with st.container(key='setting_深度推理'):
             st.subheader('深度推理')
             st.text('仅影响之后的提问。')

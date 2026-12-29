@@ -113,9 +113,13 @@ def chat(c, mode, k, debug):
             except ValueError as exc: st.warning(str(exc));return
             choose(cid)
         reasoning=s.get('prefer_reasoning',False)
-        var='DEEPSEEK_REASONING_MODEL' if reasoning else 'DEEPSEEK_MODEL'
-        model=os.getenv(var,'deepseek-flash').strip()
-        if debug: model=s.get('override_'+var,model)
+        if s.get('prefer_provider')=='scnet':
+            reasoning=False
+            model=os.getenv('SCNET_MODEL','SCNet-Max').strip() or 'SCNet-Max'
+        else:
+            var='DEEPSEEK_REASONING_MODEL' if reasoning else 'DEEPSEEK_MODEL'
+            model=os.getenv(var,'deepseek-flash').strip()
+            if debug: model=s.get('override_'+var,model)
         s.pending=dict(cid=cid,q=q,mode=mode,k=k,model=model,reasoning=reasoning,
                        scope=json.loads(cv.get(c,cid)['selected_document_ids']))
         st.rerun()

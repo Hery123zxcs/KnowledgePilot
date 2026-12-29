@@ -117,14 +117,28 @@ class Store:
         lookup = {identity:i for i,identity in enumerate(data['ids'])}
         return [dict(id=identity,text=data['documents'][lookup[identity]],metadata=data['metadatas'][lookup[identity]],score=score) for identity,score in sorted(scores.items(),key=lambda p:p[1],reverse=True)[:k]]
 
-def validated_api_key():
-    key = os.getenv('DEEPSEEK_API_KEY', '').strip()
+_PROVIDERS = {
+    'deepseek': ('DEEPSEEK_API_KEY', 'DeepSeek'),
+    'scnet': ('SCNET_API_KEY', 'SCNet'),
+}
+
+def provider_for_model(model):
+    name = str(model or '').strip()
+    if name == os.getenv('SCNET_MODEL', 'SCNet-Max').strip() or name.startswith('SCNet'):
+        return 'scnet'
+    return 'deepseek'
+
+def validated_api_key(provider='deepseek'):
+    if provider not in _PROVIDERS:
+        raise ValueError('模型服务商配置无效。')
+    env, label = _PROVIDERS[provider]
+    key = os.getenv(env, '').strip()
     if not key:
-        raise ValueError('未配置 DeepSeek API Key，请设置 DEEPSEEK_API_KEY 后重启应用。')
+        raise ValueError(f'未配置 {label} API Key，请设置 {env} 后重启应用。')
     # Only visible ASCII is permitted; reject embedded whitespace, controls,
     # quotes and non-ASCII without ever echoing the supplied credential.
     if any(not 33 <= ord(c) <= 126 or c in "\"'" for c in key):
-        raise ValueError('DeepSeek API Key 格式不正确：包含空白、控制字符、引号或非英文字符。请重新复制密钥，配置后重启应用。')
+        raise ValueError(f'{label} API Key 格式不正确：包含空白、控制字符、引号或非英文字符。请重新复制密钥，配置后重启应用。')
     return key
 
 class APIError(ValueError):
@@ -132,8 +146,18 @@ class APIError(ValueError):
         self.status = status
         super().__init__(f"{message}（HTTP {status if status is not None else '未收到响应'}）")
 
-def api_config():
+def api_config(provider='deepseek'):
     from urllib.parse import urlsplit
+    if provider == 'scnet':
+        base = os.getenv('SCNET_BASE_URL', 'https://api.scnet.cn/api/llm/v1').strip().rstrip('/')
+        if base != 'https://api.scnet.cn/api/llm/v1':
+            raise ValueError('Base URL 配置无效：请使用 https://api.scnet.cn/api/llm/v1。')
+        model = os.getenv('SCNET_MODEL', 'SCNet-Max').strip()
+        if not re.fullmatch(r'[A-Za-z0-9_.-]+', model):
+            raise ValueError('模型名称为空或包含非法字符，请检查 SCNET_MODEL。')
+        return base, model
+    if provider != 'deepseek':
+        raise ValueError('模型服务商配置无效。')
     base = os.getenv('DEEPSEEK_BASE_URL', 'https://api.deepseek.com').strip().rstrip('/')
     parsed = urlsplit(base)
     if parsed.scheme != 'https' or parsed.hostname != 'api.deepseek.com' or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in ('', '/v1') or parsed.port not in (None,443):
